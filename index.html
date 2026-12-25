@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light only">
+  <meta name="theme-color" content="#6d28d9">
+  <title>캔버스랩 CanvasLab — 썸네일·상세페이지·홍보물·PPT 디자인 에디터 | 원철프로그램연구소</title>
+  <meta name="description" content="썸네일, 상세페이지, 홍보물, PPT까지 브라우저에서 바로 만드는 무료 웹 디자인 에디터. 사진과 작업물은 내 브라우저에만 저장되고, PPTX·PDF·분할 PNG로 내보낼 수 있습니다.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;900&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Jua&family=Gowun+Dodum&family=Do+Hyeon&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/fabric@5.3.0/dist/fabric.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+</head>
+<body>
+
+<!-- ============================ HOME VIEW ============================ -->
+<div id="homeView" class="view">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#/" aria-label="캔버스랩 홈">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="34" height="34"><defs><linearGradient id="blg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#4f46e5"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#blg)"/><path d="M27.5 14.2a9.6 9.6 0 1 0 0 11.6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="29" cy="12.4" r="3" fill="#fbbf24"/></svg>
+        </span>
+        <span class="brand-text"><strong id="brandName">캔버스랩</strong><small id="brandEn">CanvasLab</small></span>
+      </a>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="#templatesSection" data-scroll="templatesSection">템플릿</a>
+        <a href="#worksSection" data-scroll="worksSection">내 작업함</a>
+        <button type="button" class="link-btn" data-modal="faq">이용안내</button>
+      </nav>
+      <button type="button" class="btn btn-primary btn-sm" id="btnHeroStart">바로 만들기</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <span class="hero-badge">무료 · 회원가입 없음 · 설치 없음</span>
+        <h1>썸네일부터 상세페이지·홍보물·PPT까지,<br><span class="grad-text">브라우저에서 바로</span> 만드는 디자인 에디터</h1>
+        <p class="hero-sub">실전 템플릿을 고르고, 글자·도형·내 사진만 바꿔서 완성하세요. 작업물은 서버로 보내지 않고 내 브라우저에만 저장됩니다.</p>
+        <div class="hero-cta">
+          <button type="button" class="btn btn-primary btn-lg" id="btnHeroTemplates">템플릿 보기</button>
+          <button type="button" class="btn btn-ghost btn-lg" id="btnHeroBlank">빈 캔버스로 시작</button>
+        </div>
+        <ul class="hero-chips">
+          <li>🔒 사진·작업물 브라우저 로컬 저장</li>
+          <li>📊 PPTX 실제 편집 가능</li>
+          <li>🔤 상업용 무료 폰트 8종</li>
+          <li>✂️ 상세페이지 분할 PNG 저장</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- TEMPLATES -->
+    <section class="section" id="templatesSection">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">TEMPLATES</span>
+            <h2>용도에 맞는 템플릿을 골라 바로 편집하세요</h2>
+          </div>
+          <p class="section-desc">모든 템플릿은 직접 제작했으며 상업적으로 자유롭게 사용할 수 있습니다.</p>
+        </div>
+        <div class="cat-tabs" id="catTabs" role="tablist" aria-label="카테고리"></div>
+        <div class="size-chips" id="sizeChips" aria-label="규격 필터"></div>
+        <div class="tpl-grid" id="templateGrid"></div>
+      </div>
+    </section>
+
+    <!-- QUICK START -->
+    <section class="section section-alt" id="quickSection">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">QUICK START</span>
+            <h2>빈 캔버스로 바로 만들기</h2>
+          </div>
+          <p class="section-desc">템플릿 없이 원하는 규격의 빈 캔버스에서 시작할 수도 있습니다.</p>
+        </div>
+        <div class="quick-grid" id="quickGrid"></div>
+      </div>
+    </section>
+
+    <!-- MY WORKS -->
+    <section class="section" id="worksSection">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">MY WORKS</span>
+            <h2>내 작업함 <span class="count-badge" id="worksCount">0</span></h2>
+          </div>
+          <p class="section-desc">이 브라우저에 자동 저장된 작업물입니다. 이어서 편집·복제·삭제할 수 있어요.</p>
+        </div>
+        <div class="works-grid" id="worksGrid"></div>
+        <div class="empty-state" id="worksEmpty">
+          <div class="empty-icon">🗂️</div>
+          <strong>아직 저장된 작업물이 없어요</strong>
+          <p>위에서 템플릿을 고르거나 빈 캔버스로 시작해 보세요. 편집하는 동안 자동으로 저장됩니다.</p>
+          <button type="button" class="btn btn-primary" id="btnEmptyStart">템플릿 보러 가기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head center">
+          <div>
+            <span class="eyebrow">WHY CANVASLAB</span>
+            <h2>안심하고 쓰도록 이렇게 만들었습니다</h2>
+          </div>
+        </div>
+        <div class="trust-grid">
+          <article class="trust-card">
+            <div class="trust-ico">🔒</div>
+            <h3>사진·작업물은 내 브라우저에만</h3>
+            <p>업로드한 사진과 작업물은 서버로 전송되지 않고 내 브라우저(IndexedDB)에만 저장됩니다. 백엔드 비용 0원, 계정도 필요 없습니다.</p>
+          </article>
+          <article class="trust-card">
+            <div class="trust-ico">🔤</div>
+            <h3>상업용 무료 폰트 8종</h3>
+            <p>프리텐다드, 노토 산스·세리프 KR, 블랙 한 산스, 도현, 주아, 고운돋움, 나눔 펜 — 모두 SIL Open Font License(OFL)로 상업적 사용이 가능합니다.</p>
+          </article>
+          <article class="trust-card">
+            <div class="trust-ico">📊</div>
+            <h3>PPTX는 실제로 편집됩니다</h3>
+            <p>PPT 모드에서 만든 슬라이드는 글자·도형이 살아 있는 .pptx로 저장되어 파워포인트에서 바로 고칠 수 있습니다.</p>
+          </article>
+          <article class="trust-card">
+            <div class="trust-ico">✂️</div>
+            <h3>상세페이지 분할 저장</h3>
+            <p>세로로 긴 상세페이지를 800px 단위 상·중·하 구간으로 잘라 ZIP으로 한 번에 받을 수 있습니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong id="brandNameFoot">캔버스랩 CanvasLab</strong>
+        <p>누구나 무료로 쓰는 웹 디자인 에디터</p>
+      </div>
+      <div class="footer-links">
+        <button type="button" class="link-btn" data-modal="terms">이용약관</button>
+        <button type="button" class="link-btn" data-modal="privacy">개인정보처리방침</button>
+        <button type="button" class="link-btn" data-modal="copyright">저작권·폰트 안내</button>
+        <button type="button" class="link-btn" data-modal="faq">자주 묻는 질문</button>
+      </div>
+      <p class="footer-copy" id="footerCopy">© 2026 원철프로그램연구소 · CanvasLab v1.0.0</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================ EDITOR VIEW ============================ -->
+<div id="editorView" class="view hidden">
+  <header class="ed-header">
+    <button type="button" class="icon-btn" id="btnHome" title="홈으로" aria-label="홈으로"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></button>
+    <div class="ed-title-wrap">
+      <input id="docTitle" class="doc-title" type="text" maxlength="60" placeholder="제목 없는 작업물" aria-label="작업물 제목">
+    </div>
+    <span class="size-badge" id="sizeBadge">1280×720</span>
+    <div class="ed-actions">
+      <button type="button" class="icon-btn" id="btnUndo" title="실행 취소 (Ctrl+Z)" aria-label="실행 취소">↶</button>
+      <button type="button" class="icon-btn" id="btnRedo" title="다시 실행 (Ctrl+Y)" aria-label="다시 실행">↷</button>
+      <button type="button" class="save-status" id="btnSave" title="클릭하면 지금 저장합니다"><span class="save-dot"></span><span id="saveStatusText">저장됨</span></button>
+      <div class="export-wrap">
+        <button type="button" class="btn btn-primary btn-sm" id="btnExport" aria-haspopup="true" aria-expanded="false">내보내기 ▾</button>
+        <div class="export-menu hidden" id="exportMenu" role="menu">
+          <button type="button" role="menuitem" data-export="png"><strong>PNG 이미지</strong><small>투명·고화질 원본 크기</small></button>
+          <button type="button" role="menuitem" data-export="jpg"><strong>JPG 이미지</strong><small>용량이 가벼운 사진 형식</small></button>
+          <button type="button" role="menuitem" data-export="pdf"><strong>PDF 문서</strong><small>인쇄·발송용</small></button>
+          <button type="button" role="menuitem" data-export="pptx" id="exportPptxItem"><strong>PPTX 파워포인트</strong><small>글자·도형 편집 가능 · PPT 모드</small></button>
+          <button type="button" role="menuitem" data-export="split" id="exportSplitItem"><strong>분할 PNG (ZIP)</strong><small>800px 상·중·하 구간 · 상세페이지 모드</small></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="ed-body">
+    <!-- LEFT TOOL PANEL -->
+    <aside id="toolPanel" class="panel tool-panel" aria-label="도구 패널">
+      <div class="panel-handle"><span id="toolSheetTitle">도구</span><button type="button" class="sheet-close" data-close-sheet aria-label="닫기">✕</button></div>
+      <div class="tool-tabs" id="toolTabs" role="tablist">
+        <button type="button" role="tab" data-tool="template" class="active"><span>🗂️</span>템플릿</button>
+        <button type="button" role="tab" data-tool="text"><span>🅣</span>텍스트</button>
+        <button type="button" role="tab" data-tool="shape"><span>◼</span>도형</button>
+        <button type="button" role="tab" data-tool="photo"><span>🖼️</span>사진</button>
+        <button type="button" role="tab" data-tool="bg"><span>🎨</span>배경</button>
+      </div>
+      <div class="tool-content" id="toolContent"></div>
+    </aside>
+
+    <!-- CENTER STAGE -->
+    <section id="stageArea" aria-label="캔버스 작업 영역">
+      <div id="stageScroll">
+        <div id="canvasWrap">
+          <canvas id="designCanvas"></canvas>
+        </div>
+      </div>
+      <div id="snapIndicator" class="snap-indicator hidden" aria-live="polite">중앙 정렬 스냅</div>
+      <div class="stage-bar">
+        <div class="zoom-controls">
+          <button type="button" class="zoom-btn" id="btnZoomOut" aria-label="축소">−</button>
+          <span id="zoomPct" class="zoom-pct">100%</span>
+          <button type="button" class="zoom-btn" id="btnZoomIn" aria-label="확대">＋</button>
+          <button type="button" class="chip-btn" id="btnFit">화면 맞춤</button>
+        </div>
+        <div class="stage-hint" id="stageHint">객체를 두 번 클릭하면 글자를 고칠 수 있어요</div>
+      </div>
+      <div id="slideBar" class="slide-bar hidden">
+        <div class="slide-strip" id="slideStrip"></div>
+        <div class="slide-ops">
+          <button type="button" class="chip-btn" id="btnSlideAdd">＋ 슬라이드</button>
+          <button type="button" class="chip-btn" id="btnSlideDup">복제</button>
+          <button type="button" class="chip-btn" id="btnSlideDel">삭제</button>
+          <button type="button" class="chip-btn" id="btnSlideLeft" title="순서 앞으로">◀</button>
+          <button type="button" class="chip-btn" id="btnSlideRight" title="순서 뒤로">▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT PROPERTY PANEL -->
+    <aside id="propPanel" class="panel prop-panel" aria-label="속성 패널">
+      <div class="panel-handle"><span>속성</span><button type="button" class="sheet-close" data-close-sheet aria-label="닫기">✕</button></div>
+      <div id="propContent" class="prop-content"></div>
+    </aside>
+  </div>
+
+  <nav id="mobileDock" class="mobile-dock" aria-label="모바일 도구">
+    <button type="button" data-dock="template"><span>🗂️</span>템플릿</button>
+    <button type="button" data-dock="text"><span>🅣</span>텍스트</button>
+    <button type="button" data-dock="shape"><span>◼</span>도형</button>
+    <button type="button" data-dock="photo"><span>🖼️</span>사진</button>
+    <button type="button" data-dock="bg"><span>🎨</span>배경</button>
+    <button type="button" data-dock="prop" id="dockProp"><span>⚙️</span>속성</button>
+  </nav>
+  <div id="sheetBackdrop" class="sheet-backdrop"></div>
+</div>
+
+<!-- Modal / Toast / Overlay -->
+<div id="modalRoot" class="modal-root hidden" role="dialog" aria-modal="true"></div>
+<div id="toastRoot" class="toast-root" aria-live="polite"></div>
+<div id="loadingOverlay" class="loading-overlay hidden"><div class="spinner"></div><span id="loadingText">내보내는 중…</span></div>
+<input type="file" id="photoFileInput" accept="image/jpeg,image/png,image/webp" hidden>
+<input type="file" id="photoReplaceInput" accept="image/jpeg,image/png,image/webp" hidden>
+
+<noscript><div class="noscript">캔버스랩을 사용하려면 JavaScript를 켜 주세요.</div></noscript>
+
+<script src="js/config.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/store.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/exporter.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
