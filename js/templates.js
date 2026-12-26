@@ -126,6 +126,33 @@
   function slide(bg, objs) { return { bg: bg, objects: ser(objs) }; }
   function addAll(arr, items) { for (var i = 0; i < items.length; i++) arr.push(items[i]); return arr; }
 
+  /* ---------- 가상 모델 컷 (v1.0.1 · 초상권 0원 · AI 생성 가상 모델) ----------
+   * assets/models/ 의 WebP 4장을 CLVModel 이 미리 로드해 두면 그 이미지 요소로 fabric.Image 를 만든다.
+   * 문서에는 같은 폴더 기준 상대 경로(assets/models/model-*.webp)로 저장된다. */
+  function modelImage(cutId, cx, cy, size, o) {
+    var VM = window.CLVModel;
+    var el = VM && VM.getElement ? VM.getElement(cutId) : null;
+    if (!el) return null;
+    /* width/height 를 직접 지정하고 scale 은 1 로 둔다 — 직렬화(소수 2자리 반올림)에서도 1080×1080 이 정확히 유지되도록 */
+    var opts = Object.assign({ left: cx, top: cy, originX: 'center', originY: 'center', angle: 0, opacity: 1, width: size, height: size }, o || {});
+    var im = new F.Image(el, opts);
+    im.set({ scaleX: 1, scaleY: 1, clType: 'image', id: uid('vm'), clName: '가상 모델 컷' });
+    im.setCoords();
+    return im;
+  }
+  /* 슬라이드로 직렬화하면서 이미지 src 를 상대 경로로 통일 */
+  function modelSlide(bg, objs) {
+    var s = slide(bg, objs);
+    for (var i = 0; i < s.objects.length; i++) {
+      var ob = s.objects[i];
+      if (ob.type === 'image' && ob.src && window.CLVModel && window.CLVModel.fileOf) {
+        var rel = window.CLVModel.fileOf(ob.src);
+        if (rel) ob.src = rel;
+      }
+    }
+    return s;
+  }
+
   /* ============================================================
      TEMPLATE BUILDERS
      ============================================================ */
@@ -620,6 +647,65 @@
     return { slides: slides };
   };
 
+  /* ---------- 썸네일: 가상 모델 뷰티·스킨케어 특가 (1:1) — v1.0.1 ----------
+   * 한국 여성 뷰티 컷 + product_float 핫스팟(손바닥 위) "상품 자리" 가이드 + 깔끔한 카피 */
+  builders['vmodel-beauty-sale'] = function () {
+    var o = [];
+    var bg = modelImage('kr-woman-beauty', 540, 540, 1080);
+    if (bg) o.push(bg);
+    /* 하단 정보 패널 (위쪽 모서리 라운드 + 옅은 그림자) */
+    o.push(R(540, 940, 1080, 400, { fill: '#fbf7f2', rx: 44, shadow: sh(22, -6, 'rgba(15,23,42,0.12)', 0.5) }));
+    /* 상단 태그 · 할인 씰 */
+    o.push(R(150, 72, 240, 48, { fill: '#0f172a', rx: 24 }));
+    o.push(TXT('BEAUTY SPECIAL', 150, 72, 224, { fontFamily: 'Noto Sans KR', fontSize: 20, fontWeight: 900, fill: '#ffffff', textAlign: 'center', charSpacing: 60 }));
+    o.push(E(946, 120, 168, 168, { fill: '#f97316', shadow: sh(16, 8, 'rgba(249,115,22,0.40)', 0.6) }));
+    o.push(TXT('오늘만', 946, 82, 150, { fontFamily: 'Pretendard Variable', fontSize: 22, fontWeight: 800, fill: '#fff7ed', textAlign: 'center' }));
+    o.push(TXT('-30%', 946, 134, 160, { fontFamily: 'Do Hyeon', fontSize: 58, fill: '#ffffff', textAlign: 'center' }));
+    /* 상품 자리 가이드 — manifest product_float [95,285,295,475] × 1.0547 ≈ [100,301,311,501] */
+    addAll(o, photoSlot(206, 401, 212, 200, { rx: 22, border: '#f97316', fill: 'rgba(255,255,255,0.55)', label: '상품 사진', labelColor: '#c2410c', icon: '#fb923c', fontSize: 19 }));
+    /* 카피 */
+    o.push(TXT('SKIN CARE · 데일리 뷰티', 264, 768, 400, { fontFamily: 'Pretendard Variable', fontSize: 24, fontWeight: 800, fill: '#f97316', textAlign: 'left' }));
+    o.push(TXT('촉촉한 수분의 시작\n오늘만 특가', 540, 868, 952, { fontFamily: 'Noto Sans KR', fontSize: 56, fontWeight: 900, fill: '#0f172a', lineHeight: 1.16, textAlign: 'left' }));
+    o.push(TXT('12,900원', 234, 990, 340, { fontFamily: 'Black Han Sans', fontSize: 80, fill: '#f97316', textAlign: 'left' }));
+    o.push(TXT('19,900원', 505, 1002, 140, { fontFamily: 'Pretendard Variable', fontSize: 28, fontWeight: 600, fill: '#94a3b8', textDecoration: 'line-through', textAlign: 'center' }));
+    o.push(R(668, 998, 168, 54, { fill: '#0f172a', rx: 27 }));
+    o.push(TXT('무료배송', 668, 998, 150, { fontFamily: 'Pretendard Variable', fontSize: 24, fontWeight: 800, fill: '#ffffff', textAlign: 'center' }));
+    o.push(R(920, 998, 232, 62, { fill: '#f97316', rx: 31 }));
+    o.push(TXT('구매하기 →', 920, 998, 210, { fontFamily: 'Noto Sans KR', fontSize: 26, fontWeight: 900, fill: '#ffffff', textAlign: 'center' }));
+    o.push(TXT('AI 생성 가상 모델', 174, 1057, 220, { fontFamily: 'Pretendard Variable', fontSize: 16, fontWeight: 600, fill: '#94a3b8', textAlign: 'left' }));
+    return { slides: [modelSlide(solid('#fbf7f2'), o)] };
+  };
+
+  /* ---------- 홍보물: 쇼피 동남아 신상품 런칭 (1:1) — v1.0.1 ----------
+   * 동남아 여성 패션 컷 + inset_topright 핫스팟 "상품 사진" 가이드 + 가격/혜택 배지 */
+  builders['vmodel-sea-launch'] = function () {
+    var o = [];
+    var bg = modelImage('sea-woman-fashion', 540, 540, 1080);
+    if (bg) o.push(bg);
+    /* 상단 좌측 태그 · 우측 상품 자리(inset_topright) + -20% 씰 */
+    o.push(R(128, 64, 200, 44, { fill: '#ffffff', rx: 22, opacity: 0.94 }));
+    o.push(TXT('SHOPEE SEA', 128, 64, 184, { fontFamily: 'Noto Sans KR', fontSize: 20, fontWeight: 900, fill: '#e11d48', textAlign: 'center', charSpacing: 60 }));
+    /* manifest inset_topright [805,50,1005,330] × 1.0547 ≈ [849,53,1060,348] */
+    addAll(o, photoSlot(954, 200, 212, 296, { rx: 26, border: '#e11d48', fill: 'rgba(255,255,255,0.62)', label: '상품 사진', labelColor: '#be123c', icon: '#fb7185', fontSize: 19 }));
+    o.push(E(874, 96, 132, 132, { fill: '#facc15', shadow: sh(12, 6, 'rgba(15,23,42,0.25)', 0.5) }));
+    o.push(TXT('-20%', 874, 99, 130, { fontFamily: 'Do Hyeon', fontSize: 46, fill: '#111827', textAlign: 'center', angle: -12 }));
+    /* 하단 정보 패널 */
+    o.push(R(540, 946, 1080, 386, { fill: '#fff6f2', rx: 44, shadow: sh(24, -6, 'rgba(225,29,72,0.16)', 0.5) }));
+    o.push(R(150, 792, 212, 44, { fill: '#e11d48', rx: 22 }));
+    o.push(TXT('NEW LAUNCH', 150, 792, 196, { fontFamily: 'Noto Sans KR', fontSize: 20, fontWeight: 900, fill: '#ffffff', textAlign: 'center', charSpacing: 60 }));
+    o.push(TXT('동남아 인기 신상품\n런칭 기념 20% 할인', 540, 888, 952, { fontFamily: 'Noto Sans KR', fontSize: 54, fontWeight: 900, fill: '#1c1917', lineHeight: 1.16, textAlign: 'left' }));
+    o.push(TXT('₱299', 184, 1000, 240, { fontFamily: 'Black Han Sans', fontSize: 76, fill: '#e11d48', textAlign: 'left' }));
+    o.push(TXT('₱399', 362, 1010, 100, { fontFamily: 'Pretendard Variable', fontSize: 26, fontWeight: 600, fill: '#94a3b8', textDecoration: 'line-through', textAlign: 'center' }));
+    o.push(R(500, 1002, 150, 52, { fill: '#0f172a', rx: 26 }));
+    o.push(TXT('무료배송', 500, 1002, 136, { fontFamily: 'Pretendard Variable', fontSize: 22, fontWeight: 800, fill: '#ffffff', textAlign: 'center' }));
+    o.push(R(660, 1002, 150, 52, { fill: '#fee2e2', rx: 26 }));
+    o.push(TXT('한정수량', 660, 1002, 136, { fontFamily: 'Pretendard Variable', fontSize: 22, fontWeight: 800, fill: '#b91c1c', textAlign: 'center' }));
+    o.push(R(908, 1002, 248, 62, { fill: '#e11d48', rx: 31 }));
+    o.push(TXT('Shop Now →', 908, 1002, 226, { fontFamily: 'Noto Sans KR', fontSize: 26, fontWeight: 900, fill: '#ffffff', textAlign: 'center' }));
+    o.push(TXT('AI 생성 가상 모델', 174, 1057, 220, { fontFamily: 'Pretendard Variable', fontSize: 16, fontWeight: 600, fill: '#94a3b8', textAlign: 'left' }));
+    return { slides: [modelSlide(solid('#fff6f2'), o)] };
+  };
+
   /* ============================================================
      TEMPLATE REGISTRY
      ============================================================ */
@@ -631,6 +717,7 @@
     { id: 'shorts-hook', category: 'thumbnail', name: '숏폼 후킹', sizeLabel: '쇼츠·릴스 커버 9:16', w: 1080, h: 1920, mode: 'single' },
     { id: 'sns-sale', category: 'thumbnail', name: '세일 배지', sizeLabel: '쇼핑몰·SNS 정사각', w: 1080, h: 1080, mode: 'single' },
     { id: 'sns-new', category: 'thumbnail', name: '신상품 미니멀', sizeLabel: '쇼핑몰·SNS 정사각', w: 1080, h: 1080, mode: 'single' },
+    { id: 'vmodel-beauty-sale', category: 'thumbnail', name: '가상 모델 뷰티·스킨케어 특가', sizeLabel: '쇼핑몰·SNS 정사각', w: 1080, h: 1080, mode: 'single', modelCut: 'kr-woman-beauty' },
     /* 상세페이지 */
     { id: 'detail-clean', category: 'detail', name: '클린 민트 상세페이지', sizeLabel: '상세페이지 세로형 860×2400', w: 860, h: 2400, mode: 'detail' },
     { id: 'detail-dark', category: 'detail', name: '임팩트 다크 상세페이지', sizeLabel: '상세페이지 세로형 860×2400', w: 860, h: 2400, mode: 'detail' },
@@ -640,6 +727,7 @@
     { id: 'card-open', category: 'promo', name: '매장 오픈 카드뉴스', sizeLabel: '인스타 카드뉴스 1:1', w: 1080, h: 1080, mode: 'single' },
     { id: 'card-menu', category: 'promo', name: '신메뉴 출시 카드뉴스', sizeLabel: '인스타 카드뉴스 4:5', w: 1080, h: 1350, mode: 'single' },
     { id: 'banner-sale', category: 'promo', name: '겨울 시즌 특가 배너', sizeLabel: '배너 1.91:1', w: 1200, h: 628, mode: 'single' },
+    { id: 'vmodel-sea-launch', category: 'promo', name: '쇼피 동남아 신상품 런칭', sizeLabel: '인스타 카드뉴스 1:1', w: 1080, h: 1080, mode: 'single', modelCut: 'sea-woman-fashion' },
     /* PPT */
     { id: 'ppt-biz', category: 'ppt', name: '미니멀 비즈니스 (5장)', sizeLabel: 'PPT 16:9 · 표지~마무리', w: 1280, h: 720, mode: 'slides' },
     { id: 'ppt-impact', category: 'ppt', name: '임팩트 옐로우·네이비 (5장)', sizeLabel: 'PPT 16:9 · 표지~Q&A', w: 1280, h: 720, mode: 'slides' }
@@ -653,7 +741,10 @@
     var tpl = null;
     for (var i = 0; i < REGISTRY.length; i++) if (REGISTRY[i].id === tplId) { tpl = REGISTRY[i]; break; }
     if (!tpl) return null;
-    var built = cache[tplId] || (cache[tplId] = builders[tplId]());
+    /* 가상 모델 컷 템플릿은 컷 이미지가 준비된 뒤에만 결과를 캐시한다 */
+    var modelReady = !tpl.modelCut || (window.CLVModel && window.CLVModel.isReady());
+    var built = (modelReady && cache[tplId]) || builders[tplId]();
+    if (modelReady) cache[tplId] = built;
     var doc = {
       id: newId('tpl'),
       templateId: tpl.id,

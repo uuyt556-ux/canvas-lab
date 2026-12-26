@@ -140,11 +140,17 @@ window.CLApp = (function () {
   function openWork(id) { location.hash = '#/edit/' + encodeURIComponent(id); }
 
   function startFromTemplate(tplId) {
-    var doc = T.buildTemplateDoc(tplId);
-    if (!doc) return;
-    return CLStore.put(JSON.parse(JSON.stringify(doc))).then(function () {
-      location.hash = '#/edit/' + encodeURIComponent(doc.id);
+    /* v1.0.1 — 가상 모델 컷 템플릿은 컷 이미지가 준비된 뒤에 만든다 */
+    return waitModel().then(function () {
+      var doc = T.buildTemplateDoc(tplId);
+      if (!doc) return;
+      return CLStore.put(JSON.parse(JSON.stringify(doc))).then(function () {
+        location.hash = '#/edit/' + encodeURIComponent(doc.id);
+      });
     });
+  }
+  function waitModel() {
+    return (window.CLVModel && window.CLVModel.ready) ? window.CLVModel.ready : Promise.resolve();
   }
 
   function startBlank(catId) {
@@ -217,7 +223,7 @@ window.CLApp = (function () {
       title: '개인정보처리방침',
       html: '<div class="badge-line">' + app + '은 개인정보를 수집하거나 서버로 전송하지 않습니다.</div>' +
         '<h4>1. 수집하는 개인정보</h4><p>없습니다. 회원가입·로그인·결제가 없으며, 이름·전화번호·이메일 등을 요구하지 않습니다.</p>' +
-        '<h4>2. 사진과 작업물의 처리</h4><ul><li>사용자가 올린 사진과 작업물은 전적으로 사용자의 브라우저(IndexedDB·localStorage)에만 저장됩니다.</li><li>사진은 서버로 전송되지 않으며, 편집·내보내기(PNG·JPG·PDF·PPTX)는 모두 브라우저 안에서 처리됩니다.</li><li>브라우저의 사이트 데이터를 삭제하면 작업물도 함께 삭제됩니다.</li></ul>' +
+        '<h4>2. 사진과 작업물의 처리</h4><ul><li>사용자가 올린 사진과 작업물은 전적으로 사용자의 브라우저(IndexedDB·localStorage)에만 저장됩니다.</li><li>사진은 서버로 전송되지 않으며, 편집·내보내기(PNG·JPG·PDF·PPTX)는 모두 브라우저 안에서 처리됩니다.</li><li>앱에 내장된 「가상 모델 컷」 4종(실존 인물이 아닌 AI 생성 가상 모델)은 정적 이미지 파일로 내려받으며, 사용자의 사진·작업물과 별개입니다.</li><li>브라우저의 사이트 데이터를 삭제하면 작업물도 함께 삭제됩니다.</li></ul>' +
         '<h4>3. 외부 서비스</h4><p>화면 표시를 위해 공개 CDN(jsDelivr, Google Fonts)에서 폰트와 라이브러리를 내려받습니다. 이 과정에서 접속 IP 등 일반적인 요청 정보가 해당 사업자에게 전달될 수 있습니다. 광고·분석 도구는 사용하지 않습니다.</p>' +
         '<h4>4. 쿠키</h4><p>로그인이나 추적 목적의 쿠키를 사용하지 않습니다.</p>' +
         '<h4>5. 문의</h4><p>' + brand + ' · 이 페이지는 서비스 개선을 위해 변경될 수 있습니다.</p>' +
@@ -228,6 +234,7 @@ window.CLApp = (function () {
       html: '<h4>폰트 라이선스</h4><p>모든 폰트는 상업적 사용이 가능한 SIL Open Font License(OFL) 1.1 폰트입니다.</p><ul><li>프리텐다드(Pretendard) — OFL 1.1</li><li>Noto Sans KR · Noto Serif KR — OFL 1.1</li><li>Black Han Sans · Do Hyeon · Jua · Gowun Dodum · Nanum Pen Script — OFL 1.1</li></ul>' +
         '<h4>템플릿과 구성 요소</h4><p>' + app + '의 템플릿·도형·배지·프레임·아이콘은 모두 직접 제작했으며, 상업적 목적을 포함해 자유롭게 사용·수정·배포할 수 있습니다.</p>' +
         '<h4>사용자 업로드 자료</h4><p>사용자가 업로드한 사진, 상표, 로고, 초상 등에 대한 권리는 사용자가 확인하고 책임져야 합니다.</p>' +
+        '<h4>가상 모델 컷 (AI 생성)</h4><p>사진 패널의 「가상 모델 컷」 4종과 이를 사용한 템플릿은 생성형 이미지 도구로 새로 만든 <strong>가상 인물·가상 사물</strong>이며 실존 인물과 무관합니다(초상권 걱정 없음). 상품 썸네일·상세페이지·홍보물에 상업적으로 사용할 수 있으며, 결과물에 「AI 생성 이미지」·「AI 생성 가상 모델」 표기를 권장합니다.</p>' +
         '<h4>결과물의 권리</h4><p>내보낸 PNG·JPG·PDF·PPTX 파일의 권리는 사용자에게 있습니다.</p>'
     };
     if (key === 'faq') return {
@@ -238,7 +245,8 @@ window.CLApp = (function () {
         '<p class="faq-q">Q. 상세페이지 분할 PNG는 어떻게 받나요?</p><p class="faq-a">상세페이지 모드에서 내보내기 → 분할 PNG(ZIP)를 누르면 800px 단위로 상단·중단·하단 구간이 자동으로 잘려 ZIP 한 파일로 저장됩니다.</p>' +
         '<p class="faq-q">Q. 상업적으로 써도 되나요?</p><p class="faq-a">네. 템플릿과 모든 폰트는 상업적 사용이 가능합니다. 단, 사용자가 올린 사진·상표의 권리는 직접 확인해 주세요.</p>' +
         '<p class="faq-q">Q. 요금이 있나요?</p><p class="faq-a">무료입니다. 회원가입도 없고, 백엔드 서버를 쓰지 않습니다.</p>' +
-        '<p class="faq-q">Q. 인쇄해도 되나요?</p><p class="faq-a">PDF로 저장해 인쇄하시길 권장합니다. A4 포스터 템플릿은 1240×1754px(150dpi) 기준입니다.</p>'
+        '<p class="faq-q">Q. 인쇄해도 되나요?</p><p class="faq-a">PDF로 저장해 인쇄하시길 권장합니다. A4 포스터 템플릿은 1240×1754px(150dpi) 기준입니다.</p>' +
+        '<p class="faq-q">Q. 가상 모델 컷은 초상권 걱정이 없나요?</p><p class="faq-a">네. 사진 패널의 「가상 모델 컷 (초상권 0원)」 4종은 AI로 새로 만든 가상 인물·가상 사물이며 실존 인물과 무관합니다. 클릭 한 번으로 캔버스에 넣고, 상품 사진을 그 위에 올려 합성한 뒤 PNG·JPG·PDF로 내보내면 됩니다. 결과물에는 「AI 생성 가상 모델」 표기를 권장합니다.</p>'
     };
     return { title: '', html: '' };
   }
@@ -310,7 +318,7 @@ window.CLApp = (function () {
     renderCategoryTabs();
     renderSizeChips();
     renderQuick();
-    loadFonts().then(function () {
+    loadFonts().then(function () { return waitModel(); }).then(function () {
       renderTemplates();
       document.body.classList.add('ready');
     });

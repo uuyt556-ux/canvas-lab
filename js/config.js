@@ -4,10 +4,10 @@
 window.CL_CONFIG = {
   appName: '캔버스랩',
   appNameEn: 'CanvasLab',
-  version: '1.0.0',
+  version: '1.0.1',
   brand: '원철프로그램연구소',
   year: 2026,
-  footer: '© 2026 원철프로그램연구소 · CanvasLab v1.0.0',
+  footer: '© 2026 원철프로그램연구소 · CanvasLab v1.0.1',
   storageKey: 'canvaslab.works.v1',
 
   categories: [

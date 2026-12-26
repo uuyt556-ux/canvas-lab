@@ -789,7 +789,45 @@ window.CLEditor = (function () {
     return '<p class="tool-desc">내 사진을 올려 템플릿의 사진 자리에 넣어 보세요. 사진 자리 표시자를 먼저 선택한 뒤 업로드하면 그 크기에 맞게 들어갑니다.</p>' +
       '<div class="dropzone" id="photoDrop"><div class="dz-ico">🖼️</div><p>사진을 여기로 끌어다 놓거나<br>아래 버튼으로 선택하세요</p>' +
       '<button type="button" class="btn btn-primary btn-sm" data-act="pick-photo">내 사진 선택</button></div>' +
-      '<div class="local-note"><span>🔒</span><span>JPG · PNG · WEBP · 최대 ' + cfg.maxPhotoMB + 'MB<br>사진은 서버로 전송되지 않고 브라우저에서만 처리됩니다.</span></div>';
+      '<div class="local-note"><span>🔒</span><span>JPG · PNG · WEBP · 최대 ' + cfg.maxPhotoMB + 'MB<br>사진은 서버로 전송되지 않고 브라우저에서만 처리됩니다.</span></div>' +
+      virtualModelToolHTML();
+  }
+
+  /* v1.0.1 — 사진/소재 패널의 「가상 모델 컷 (초상권 0원)」 그룹: 클릭 한 번으로 캔버스에 삽입 */
+  function virtualModelToolHTML() {
+    var VM = window.CLVModel;
+    var list = (VM && VM.cuts) ? VM.cuts() : [];
+    if (!list.length) return '';
+    var tiles = list.map(function (c) {
+      return '<button type="button" class="vm-tile" data-vmodel="' + esc(c.id) + '" title="' + esc(c.title + ' — ' + c.persona) + '">' +
+        '<img src="' + esc(VM.thumbUrl(c)) + '" alt="" width="256" height="256" loading="lazy">' +
+        '<span class="vm-tile-body"><strong>' + esc(c.short || c.title) + '</strong><small>' + esc(c.use_for || c.persona || '') + '</small></span></button>';
+    }).join('');
+    return '<div class="tool-section-title vm-tool-title">가상 모델 컷 <span class="vm-free-tag">초상권 0원</span></div>' +
+      '<p class="vm-tool-desc">AI 생성 가상 모델 컷 4종 — 누르면 캔버스에 바로 삽입됩니다. 크기·위치·레이어는 자유롭게 조절하세요.</p>' +
+      '<div class="vm-tool-grid">' + tiles + '</div>' +
+      '<p class="vm-ai-note">✦ AI 생성 가상 모델 · 실존 인물 아님 · 결과물에 「AI 생성 가상 모델」 표기 권장</p>';
+  }
+
+  /* 가상 모델 컷 삽입 — 정사각에 가까운 캔버스는 꽉 채우는 배경(cover), 아니면 안에 맞춤(contain) */
+  function insertVirtualModel(cutId) {
+    var VM = window.CLVModel;
+    var cut = VM && VM.getCut ? VM.getCut(cutId) : null;
+    var imgEl = VM && VM.getElement ? VM.getElement(cutId) : null;
+    if (!cut) { UI.toast('가상 모델 컷을 찾을 수 없습니다', 'error'); return; }
+    if (!imgEl) { UI.toast('가상 모델 컷 이미지를 아직 불러오지 못했습니다. 잠시 후 다시 시도해 주세요', 'error'); return; }
+    var W = S.doc.width, H = S.doc.height, ratio = W / H;
+    var cover = (ratio >= 0.8 && ratio <= 1.25);
+    /* 정사각(cover): 꽉 채우기 / 그 외(contain): 짧은 변에 맞춤 — width/height 직접 지정(직렬화 반올림 없음) */
+    var size = cover ? Math.max(W, H) : Math.min(W, H);
+    var im = new fabric.Image(imgEl, { left: W / 2, top: H / 2, originX: 'center', originY: 'center', angle: 0, width: size, height: size });
+    im.set({ scaleX: 1, scaleY: 1, clType: 'image', id: uid('img'), clName: '가상 모델 컷 · ' + (cut.short || cut.title) });
+    im.setCoords();
+    addObject(im);
+    im.sendToBack();
+    S.canvas.requestRenderAll();
+    pushHistory(); scheduleAutosave(); renderProps();
+    UI.toast('가상 모델 컷 「' + (cut.short || cut.title) + '」을(를) 추가했습니다 — 상품 사진은 「내 사진 선택」으로 올려 겹쳐 보세요');
   }
 
   function toolBgHTML() {
@@ -852,6 +890,8 @@ window.CLEditor = (function () {
     if (tpl) { confirmApplyTemplate(tpl.getAttribute('data-tpl')); return; }
     var act = t.closest('[data-act]');
     if (act && act.getAttribute('data-act') === 'pick-photo') { el.photoFileInput.click(); return; }
+    var vmTile = t.closest('[data-vmodel]');
+    if (vmTile) { insertVirtualModel(vmTile.getAttribute('data-vmodel')); if (isMobile()) closeSheets(); return; }
     var sw = t.closest('[data-swatch]');
     if (sw) {
       if (sw.getAttribute('data-swatch') === 'bg') { setBg({ type: 'solid', color: sw.getAttribute('data-value') }); markBgButtons(sw); }
@@ -1373,6 +1413,6 @@ window.CLEditor = (function () {
     fitZoomToScreen: fitZoomToScreen,
     saveNow: function () { commitPendingHistory(); return saveDoc(true); },
     getTemplatePreview: getTemplatePreview, fillTemplatePreviews: fillTemplatePreviews,
-    _applyTemplate: applyTemplate, _addTextPreset: addTextPreset, _addShape: addShape, _handleExport: handleExport, _renderProps: renderProps
+    _applyTemplate: applyTemplate, _addTextPreset: addTextPreset, _addShape: addShape, _insertVirtualModel: insertVirtualModel, _handleExport: handleExport, _renderProps: renderProps
   };
 })();
