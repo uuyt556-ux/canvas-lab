@@ -95,7 +95,12 @@
     FRAME: 'M0 26 V0 H26 M74 0 H100 V26 M100 74 V100 H74 M26 100 H0 V74',
     FRAME_SQ: 'M0 0 H100 V100 H0 Z',
     MOUNTAIN: 'M10 76 L36 44 L54 62 L68 48 L90 76 Z',
-    CAMERA_BODY: 'M8 24 H90 Q96 24 96 30 V80 Q96 86 90 86 H8 Q2 86 2 80 V30 Q2 24 8 24 Z'
+    CAMERA_BODY: 'M8 24 H90 Q96 24 96 30 V80 Q96 86 90 86 H8 Q2 86 2 80 V30 Q2 24 8 24 Z',
+    /* v2.0.0 — 쇼핑몰 실전 소재 */
+    BURST: sealD(12, 50, 30),
+    RIBBON: 'M20 8 H80 V86 L50 66 L20 86 Z',
+    SHIELD: 'M50 6 L88 20 V50 C88 72 70 88 50 96 C30 88 12 72 12 50 V20 Z',
+    CHECK: 'M18 54 L40 76 L84 26 L74 16 L40 54 L28 44 Z'
   };
 
   /* ---- 사진 자리 표시자 (여러 객체 묶음) ---- */
@@ -707,30 +712,537 @@
   };
 
   /* ============================================================
+     v2.0.0 신규 템플릿 14종 — 한국 셀러·크리에이터·소상공인 실전 수요
+     ============================================================ */
+
+  /* ---------- 썸네일: 쇼츠·릴스 후킹 커버 (9:16) ---------- */
+  builders['shorts-cover-impact'] = function () {
+    var o = [];
+    o.push(E(920, 210, 460, 460, { fill: 'rgba(99,102,241,0.30)' }));
+    o.push(E(120, 1740, 420, 420, { fill: 'rgba(250,204,21,0.14)' }));
+    o.push(R(540, 130, 330, 76, { fill: '#facc15', rx: 38 }));
+    o.push(TXT('오늘의 꿀정보', 540, 130, 310, { fontSize: 34, fontWeight: 700, fill: '#18181B', textAlign: 'center', fontFamily: 'Gmarket Sans' }));
+    o.push(TXT('이거 모르면', 540, 330, 980, { fontFamily: 'Paperlogy', fontSize: 128, fontWeight: 900, fill: '#ffffff', textAlign: 'center', lineHeight: 1.05 }));
+    o.push(R(540, 472, 760, 26, { fill: '#facc15', rx: 13 }));
+    o.push(TXT('돈 버리는 거예요', 540, 576, 1000, { fontFamily: 'Paperlogy', fontSize: 122, fontWeight: 900, fill: '#fde047', textAlign: 'center', lineHeight: 1.05 }));
+    o.push(TXT('3분이면 끝!', 820, 706, 420, { fontFamily: 'Gaegu', fontSize: 64, fontWeight: 700, fill: '#ffffff', textAlign: 'center', angle: -6 }));
+    addAll(o, photoSlot(540, 1140, 880, 660, { rx: 52, border: '#a5b4fc', fill: 'rgba(255,255,255,0.08)', label: '대표 사진 / 영상 장면', labelColor: '#e0e7ff', icon: '#a5b4fc' }));
+    o.push(PATH(D.ARROW, 540, 1540, { fill: '#facc15', scaleX: 0.5, scaleY: 0.5, angle: 90 }));
+    o.push(R(540, 1712, 900, 116, { fill: '#ffffff', rx: 58 }));
+    o.push(TXT('저장해두고 하나씩 따라 하세요', 540, 1712, 840, { fontSize: 42, fontWeight: 900, fill: '#18181B', textAlign: 'center', fontFamily: 'SUIT Variable' }));
+    o.push(TXT('@my_channel', 540, 1832, 600, { fontSize: 36, fontWeight: 700, fill: '#c7d2fe', textAlign: 'center', fontFamily: 'Pretendard Variable' }));
+    return { slides: [slide(grad('#1e1b4b', '#4f46e5', 165), o)] };
+  };
+
+  /* ---------- 썸네일: 블로그 16:9 대표 이미지 ---------- */
+  builders['blog-cover'] = function () {
+    var o = [];
+    o.push(R(640, 360, 1220, 660, { fill: '#FBF8F3', stroke: '#E7DFD2', strokeWidth: 2, rx: 22 }));
+    o.push(R(76, 360, 14, 660, { fill: '#8A6F4D' }));
+    o.push(TXT('BLOG · 생활 정보', 300, 92, 380, { fontSize: 24, fontWeight: 700, fill: '#8A6F4D', textAlign: 'left', charSpacing: 80, fontFamily: 'SUIT Variable' }));
+    o.push(TXT('초보도 오늘 바로\n따라 하는 방법', 390, 244, 560, { fontFamily: 'Gowun Batang', fontSize: 66, fontWeight: 700, fill: '#2B2118', textAlign: 'left', lineHeight: 1.25 }));
+    o.push(TXT('핵심만 골라 정리한 실전 가이드', 390, 400, 560, { fontFamily: 'SUIT Variable', fontSize: 30, fontWeight: 500, fill: '#6B5E52', textAlign: 'left' }));
+    o.push(L(150, 448, 450, 448, { stroke: '#D9CBB6', strokeWidth: 3 }));
+    o.push(TXT('2026. 12 · 블로그 이름을 넣으세요', 390, 500, 560, { fontSize: 24, fontWeight: 600, fill: '#9A8B79', textAlign: 'left', fontFamily: 'Pretendard Variable' }));
+    addAll(o, photoSlot(950, 360, 500, 500, { rx: 26, border: '#C9B79C', fill: '#ffffff', label: '대표 사진', labelColor: '#A08C6F', icon: '#C9B79C' }));
+    o.push(E(1090, 120, 120, 120, { fill: '#18181B' }));
+    o.push(TXT('01', 1090, 120, 110, { fontFamily: 'Paperlogy', fontSize: 46, fontWeight: 900, fill: '#ffffff', textAlign: 'center' }));
+    return { slides: [slide(solid('#F3EEE6'), o)] };
+  };
+
+  /* ---------- 썸네일: 스마트스토어 타임특가·1+1 배지 ---------- */
+  builders['store-time-sale'] = function () {
+    var o = [];
+    o.push(E(900, 170, 420, 420, { fill: 'rgba(255,255,255,0.18)' }));
+    o.push(R(540, 70, 1080, 140, { fill: '#111827' }));
+    o.push(TXT('오늘 23:59까지만 · 타임특가', 540, 70, 1000, { fontFamily: 'Gmarket Sans', fontSize: 44, fontWeight: 700, fill: '#fde047', textAlign: 'center', charSpacing: 40 }));
+    o.push(R(540, 515, 960, 650, { fill: '#ffffff', rx: 44, shadow: sh(22, 10) }));
+    addAll(o, photoSlot(540, 420, 560, 400, { rx: 28, border: '#fecaca', fill: '#fff7f7', label: '상품 사진', labelColor: '#f87171', icon: '#fca5a5' }));
+    o.push(PATH(D.BURST, 880, 240, { fill: '#dc2626', scaleX: 3.4, scaleY: 3.4, shadow: sh(10, 4) }));
+    o.push(TXT('1+1', 880, 242, 190, { fontFamily: 'Paperlogy', fontSize: 68, fontWeight: 900, fill: '#ffffff', textAlign: 'center' }));
+    o.push(TXT('베스트셀러 한정 수량 특가', 540, 678, 840, { fontFamily: 'Paperlogy', fontSize: 50, fontWeight: 800, fill: '#111827', textAlign: 'center' }));
+    o.push(TXT('19,800원', 330, 782, 240, { fontFamily: 'Pretendard Variable', fontSize: 36, fontWeight: 600, fill: '#9CA3AF', textAlign: 'center', textDecoration: 'line-through' }));
+    o.push(TXT('9,900원', 700, 778, 400, { fontFamily: 'Paperlogy', fontSize: 92, fontWeight: 900, fill: '#dc2626', textAlign: 'center' }));
+    o.push(R(230, 940, 300, 78, { fill: '#111827', rx: 39 }));
+    o.push(TXT('무료배송', 230, 940, 280, { fontFamily: 'Pretendard Variable', fontSize: 34, fontWeight: 800, fill: '#ffffff', textAlign: 'center' }));
+    o.push(R(540, 940, 300, 78, { fill: '#fde047', rx: 39 }));
+    o.push(TXT('품절임박', 540, 940, 280, { fontFamily: 'Pretendard Variable', fontSize: 34, fontWeight: 800, fill: '#111827', textAlign: 'center' }));
+    o.push(R(850, 940, 300, 78, { fill: '#dc2626', rx: 39 }));
+    o.push(TXT('50% SALE', 850, 940, 280, { fontFamily: 'Gmarket Sans', fontSize: 34, fontWeight: 700, fill: '#ffffff', textAlign: 'center' }));
+    return { slides: [slide(grad('#ff5a36', '#ff9f43', 140), o)] };
+  };
+
+  /* ---------- 썸네일: 쿠팡·토스 클린 상품 강조 ---------- */
+  builders['clean-product'] = function () {
+    var o = [];
+    o.push(R(540, 540, 1010, 1010, { fill: 'rgba(255,255,255,0.7)', stroke: '#dbeafe', strokeWidth: 3, rx: 36 }));
+    o.push(R(156, 82, 224, 52, { fill: '#2563eb', rx: 26 }));
+    o.push(TXT('오늘의 추천', 156, 82, 208, { fontFamily: 'IBM Plex Sans KR', fontSize: 24, fontWeight: 700, fill: '#ffffff', textAlign: 'center' }));
+    o.push(TXT('이 가격 실화?', 840, 82, 340, { fontFamily: 'IBM Plex Sans KR', fontSize: 26, fontWeight: 600, fill: '#64748b', textAlign: 'center' }));
+    addAll(o, photoSlot(540, 400, 720, 520, { rx: 30, border: '#bfdbfe', fill: '#ffffff', label: '상품 이미지 (누끼)', labelColor: '#60a5fa', icon: '#93c5fd' }));
+    o.push(TXT('매일 쓰는 데일리 필수템', 540, 726, 900, { fontFamily: 'IBM Plex Sans KR', fontSize: 50, fontWeight: 700, fill: '#0f172a', textAlign: 'center' }));
+    o.push(TXT('한 번 써보면 다시 찾는 이유', 540, 782, 820, { fontFamily: 'Pretendard Variable', fontSize: 28, fontWeight: 500, fill: '#64748b', textAlign: 'center' }));
+    o.push(TXT('12,900원', 360, 880, 440, { fontFamily: 'IBM Plex Sans KR', fontSize: 86, fontWeight: 700, fill: '#2563eb', textAlign: 'center' }));
+    o.push(TXT('★★★★★', 800, 858, 280, { fontSize: 34, fill: '#f59e0b', textAlign: 'center' }));
+    o.push(TXT('4.8점 · 리뷰 2,431개', 800, 902, 300, { fontFamily: 'Pretendard Variable', fontSize: 24, fontWeight: 600, fill: '#475569', textAlign: 'center' }));
+    var chips = ['빠른배송', '무료반품', '정품보장'];
+    for (var i = 0; i < 3; i++) {
+      var x = 200 + i * 250;
+      o.push(R(x, 996, 226, 54, { fill: '#eff6ff', stroke: '#bfdbfe', strokeWidth: 2, rx: 27 }));
+      o.push(TXT(chips[i], x, 996, 206, { fontFamily: 'Pretendard Variable', fontSize: 23, fontWeight: 700, fill: '#1d4ed8', textAlign: 'center' }));
+    }
+    return { slides: [slide(solid('#f4f8ff'), o)] };
+  };
+
+  /* ---------- 상세페이지: Before/After 비교 구성형 (860×2400) ---------- */
+  builders['detail-ba'] = function () {
+    var o = [];
+    /* S1 0~800 */
+    o.push(R(430, 400, 860, 800, { fill: gradFill(['#eef2ff', '#ffffff'], 180) }));
+    o.push(R(430, 46, 300, 46, { fill: '#4f46e5', rx: 23 }));
+    o.push(TXT('BEFORE → AFTER', 430, 46, 280, { fontFamily: 'Hahmlet', fontSize: 22, fontWeight: 800, fill: '#ffffff', textAlign: 'center', charSpacing: 60 }));
+    o.push(TXT('바꾸기 전과 후,\n이렇게 달라졌습니다', 430, 168, 760, { fontFamily: 'Hahmlet', fontSize: 58, fontWeight: 800, fill: '#1e1b4b', textAlign: 'center', lineHeight: 1.25 }));
+    o.push(TXT('직접 써 본 고객 100명의 실제 변화를 정리했습니다', 430, 268, 760, { fontFamily: 'Pretendard Variable', fontSize: 25, fontWeight: 500, fill: '#6366f1', textAlign: 'center' }));
+    addAll(o, photoSlot(430, 510, 700, 410, { rx: 28, border: '#a5b4fc', fill: '#ffffff', label: '대표 상품 사진', labelColor: '#6366f1', icon: '#a5b4fc' }));
+    o.push(R(430, 760, 780, 72, { fill: '#4f46e5', rx: 36 }));
+    o.push(TXT('체험단 후기 4.9점 · 지금 특가 29,900원', 430, 760, 740, { fontFamily: 'Pretendard Variable', fontSize: 27, fontWeight: 800, fill: '#ffffff', textAlign: 'center' }));
+    /* S2 800~1600 : Before / After */
+    o.push(R(430, 1200, 860, 800, { fill: '#f8fafc' }));
+    o.push(TXT('BEFORE', 222, 862, 340, { fontFamily: 'Paperlogy', fontSize: 30, fontWeight: 900, fill: '#94a3b8', textAlign: 'left', charSpacing: 80 }));
+    o.push(TXT('AFTER', 638, 862, 340, { fontFamily: 'Paperlogy', fontSize: 30, fontWeight: 900, fill: '#4f46e5', textAlign: 'left', charSpacing: 80 }));
+    o.push(R(222, 1100, 370, 420, { fill: '#ffffff', stroke: '#e2e8f0', strokeWidth: 2, rx: 24 }));
+    addAll(o, photoSlot(222, 1030, 310, 200, { rx: 16, border: '#cbd5e1', fill: '#f1f5f9', label: '전 사진', labelColor: '#94a3b8', icon: '#cbd5e1', fontSize: 18 }));
+    o.push(TXT('✕  사용 전에는 이랬어요', 222, 1170, 330, { fontFamily: 'Pretendard Variable', fontSize: 23, fontWeight: 800, fill: '#64748b', textAlign: 'center' }));
+    o.push(TXT('· 준비가 번거롭고\n· 시간이 오래 걸리고\n· 결과가 매번 달랐어요', 222, 1244, 320, { fontFamily: 'Pretendard Variable', fontSize: 21, fontWeight: 500, fill: '#64748b', textAlign: 'left', lineHeight: 1.55 }));
+    o.push(PATH(D.ARROW, 430, 1100, { fill: '#4f46e5', scaleX: 0.55, scaleY: 0.55 }));
+    o.push(R(638, 1100, 370, 420, { fill: '#ffffff', stroke: '#c7d2fe', strokeWidth: 3, rx: 24, shadow: sh(16, 8, 'rgba(79,70,229,0.18)', 0.5) }));
+    addAll(o, photoSlot(638, 1030, 310, 200, { rx: 16, border: '#a5b4fc', fill: '#eef2ff', label: '후 사진', labelColor: '#6366f1', icon: '#a5b4fc', fontSize: 18 }));
+    o.push(TXT('✓  사용 후에는 이래요', 638, 1170, 330, { fontFamily: 'Pretendard Variable', fontSize: 23, fontWeight: 800, fill: '#4f46e5', textAlign: 'center' }));
+    o.push(TXT('· 꺼내서 바로 사용\n· 3분이면 끝나는 간편함\n· 매번 똑같은 결과', 638, 1244, 320, { fontFamily: 'Pretendard Variable', fontSize: 21, fontWeight: 600, fill: '#1f2937', textAlign: 'left', lineHeight: 1.55 }));
+    o.push(TXT('한눈에 비교', 430, 1358, 600, { fontFamily: 'Pretendard Variable', fontSize: 30, fontWeight: 800, fill: '#0f172a', textAlign: 'left' }));
+    var rows = [['걸리는 시간', '15분', '3분'], ['사용 난이도', '어려움', '매우 쉬움'], ['결과 편차', '큼', '거의 없음']];
+    for (var i = 0; i < 3; i++) {
+      var y = 1420 + i * 56;
+      o.push(R(430, y, 760, 50, { fill: i % 2 === 0 ? '#ffffff' : '#eef2ff', rx: 10 }));
+      o.push(TXT(rows[i][0], 190, y, 220, { fontFamily: 'Pretendard Variable', fontSize: 22, fontWeight: 700, fill: '#475569', textAlign: 'left' }));
+      o.push(TXT(rows[i][1], 470, y, 220, { fontFamily: 'Pretendard Variable', fontSize: 21, fontWeight: 500, fill: '#94a3b8', textAlign: 'center' }));
+      o.push(TXT(rows[i][2], 700, y, 220, { fontFamily: 'Pretendard Variable', fontSize: 22, fontWeight: 800, fill: '#4f46e5', textAlign: 'center' }));
+    }
+    /* S3 1600~2400 */
+    o.push(R(430, 2000, 860, 800, { fill: '#1e1b4b' }));
+    o.push(TXT('REAL REVIEW', 430, 1650, 400, { fontFamily: 'Paperlogy', fontSize: 22, fontWeight: 900, fill: '#818cf8', textAlign: 'left', charSpacing: 100 }));
+    o.push(TXT('바꿔 본 분들의 한마디', 430, 1700, 720, { fontFamily: 'Hahmlet', fontSize: 44, fontWeight: 800, fill: '#ffffff', textAlign: 'left' }));
+    o.push(TXT('★★★★★', 160, 1764, 200, { fontSize: 36, fill: '#facc15', textAlign: 'left' }));
+    o.push(TXT('4.9 / 5.0 (리뷰 1,284개)', 520, 1764, 440, { fontFamily: 'Pretendard Variable', fontSize: 24, fontWeight: 700, fill: '#c7d2fe', textAlign: 'left' }));
+    var rv = ['"이제 이거 없이는 못 살아요. 진작 살 걸 그랬어요."', '"선물용으로도 좋아요. 반응이 최고였습니다!"', '"가격 대비 만족도가 정말 높습니다. 재구매 확정."'];
+    for (var k = 0; k < 3; k++) {
+      var ry = 1836 + k * 80;
+      o.push(R(430, ry, 760, 68, { fill: 'rgba(255,255,255,0.08)', stroke: 'rgba(255,255,255,0.14)', strokeWidth: 2, rx: 16 }));
+      o.push(TXT(rv[k], 430, ry, 700, { fontFamily: 'Pretendard Variable', fontSize: 22, fontWeight: 500, fill: '#e0e7ff', textAlign: 'left' }));
+    }
+    o.push(R(430, 2100, 760, 98, { fill: '#4f46e5', rx: 49 }));
+    o.push(TXT('지금 특가로 시작하기 →', 430, 2100, 720, { fontFamily: 'Paperlogy', fontSize: 36, fontWeight: 900, fill: '#ffffff', textAlign: 'center' }));
+    o.push(TXT('구매 안내', 430, 2200, 400, { fontFamily: 'Paperlogy', fontSize: 26, fontWeight: 800, fill: '#ffffff', textAlign: 'left' }));
+    o.push(TXT('· 배송 : 결제 후 1~2일 이내 출고\n· 교환/반품 : 수령 후 7일 이내 신청 가능\n· 문의 : 스토어 Q&A 또는 카카오톡 채널', 430, 2300, 720, { fontFamily: 'Pretendard Variable', fontSize: 21, fontWeight: 400, fill: '#c7d2fe', textAlign: 'left', lineHeight: 1.55 }));
+    return { slides: [slide(solid('#ffffff'), o)] };
+  };
+
+  /* ---------- 상세페이지: FAQ & 신뢰 인증·리뷰 블록형 (860×2400) ---------- */
+  builders['detail-faq'] = function () {
+    var o = [];
+    /* S1 0~800 */
+    o.push(R(430, 400, 860, 800, { fill: gradFill(['#fff7ed', '#ffffff'], 180) }));
+    o.push(R(430, 46, 280, 46, { fill: '#c2410c', rx: 23 }));
+    o.push(TXT('정품 · 안심 구매', 430, 46, 260, { fontFamily: 'SUIT Variable', fontSize: 22, fontWeight: 800, fill: '#ffffff', textAlign: 'center' }));
+    o.push(TXT('믿고 살 수 있는\n이유가 있습니다', 430, 160, 760, { fontFamily: 'SUIT Variable', fontSize: 58, fontWeight: 900, fill: '#1c1917', textAlign: 'center', lineHeight: 1.22 }));
+    addAll(o, photoSlot(430, 470, 640, 400, { rx: 28, border: '#fdba74', fill: '#ffffff', label: '상품 사진', labelColor: '#ea580c', icon: '#fdba74' }));
+    var cert = ['정품 인증', '안전 결제', '7일 무료 교환'];
+    for (var i = 0; i < 3; i++) {
+      var x = 185 + i * 245;
+      o.push(R(x, 726, 226, 68, { fill: '#fff7ed', stroke: '#fdba74', strokeWidth: 2, rx: 34 }));
+      o.push(TXT('✓ ' + cert[i], x, 726, 210, { fontFamily: 'SUIT Variable', fontSize: 22, fontWeight: 800, fill: '#c2410c', textAlign: 'center' }));
+    }
+    o.push(TXT('시험 성적서 · 인증서는 상세 하단에서 확인할 수 있습니다', 430, 782, 780, { fontFamily: 'Pretendard Variable', fontSize: 19, fontWeight: 500, fill: '#a8a29e', textAlign: 'center' }));
+    /* S2 800~1600 : 리뷰 + FAQ 1~2 */
+    o.push(R(430, 1200, 860, 800, { fill: '#fafaf9' }));
+    o.push(TXT('CUSTOMER REVIEW', 430, 846, 420, { fontFamily: 'SUIT Variable', fontSize: 21, fontWeight: 800, fill: '#ea580c', textAlign: 'left', charSpacing: 80 }));
+    o.push(TXT('실제 구매자 후기', 430, 892, 700, { fontFamily: 'SUIT Variable', fontSize: 44, fontWeight: 900, fill: '#1c1917', textAlign: 'left' }));
+    var rv = [
+      ['★★★★★  5.0', '"포장이 꼼꼼하고 배송도 빨라요. 품질 만족합니다."', '구매자 김** · 구매 인증'],
+      ['★★★★★  5.0', '"사진 그대로예요. 가족이 다 좋아합니다."', '구매자 이** · 포토 리뷰'],
+      ['★★★★☆  4.8', '"가격 대비 구성이 알차요. 재구매할게요."', '구매자 박** · 구매 인증']
+    ];
+    for (var k = 0; k < 3; k++) {
+      var ry = 990 + k * 112;
+      o.push(R(430, ry, 760, 98, { fill: '#ffffff', stroke: '#e7e5e4', strokeWidth: 2, rx: 18 }));
+      o.push(TXT(rv[k][0], 190, ry - 24, 260, { fontFamily: 'Pretendard Variable', fontSize: 22, fontWeight: 800, fill: '#f59e0b', textAlign: 'left' }));
+      o.push(TXT(rv[k][1], 430, ry - 2, 680, { fontFamily: 'Pretendard Variable', fontSize: 22, fontWeight: 500, fill: '#292524', textAlign: 'left' }));
+      o.push(TXT(rv[k][2], 430, ry + 26, 680, { fontFamily: 'Pretendard Variable', fontSize: 18, fontWeight: 500, fill: '#a8a29e', textAlign: 'left' }));
+    }
+    o.push(TXT('자주 묻는 질문 FAQ', 430, 1330, 600, { fontFamily: 'SUIT Variable', fontSize: 40, fontWeight: 900, fill: '#1c1917', textAlign: 'left' }));
+    var faq = [
+      ['Q. 배송은 얼마나 걸리나요?', 'A. 평일 오후 2시 이전 주문은 당일 출고되며, 보통 1~2일 내 도착합니다.'],
+      ['Q. 교환·반품이 가능한가요?', 'A. 수령 후 7일 이내라면 미개봉 상태에서 무료로 교환·반품이 가능합니다.']
+    ];
+    for (var q = 0; q < 2; q++) {
+      var fy = 1408 + q * 96;
+      o.push(R(430, fy, 760, 86, { fill: '#ffffff', rx: 16, stroke: '#fed7aa', strokeWidth: 2 }));
+      o.push(TXT(faq[q][0], 430, fy - 18, 690, { fontFamily: 'SUIT Variable', fontSize: 23, fontWeight: 800, fill: '#1c1917', textAlign: 'left' }));
+      o.push(TXT(faq[q][1], 430, fy + 18, 690, { fontFamily: 'Pretendard Variable', fontSize: 19, fontWeight: 400, fill: '#57534e', textAlign: 'left' }));
+    }
+    /* S3 1600~2400 : FAQ 3~4 + 안심 보장 + CTA */
+    o.push(R(430, 2000, 860, 800, { fill: '#fff7ed' }));
+    var faq2 = [
+      ['Q. 정품인지 어떻게 알 수 있나요?', 'A. 모든 제품에 정품 인증 라벨과 시험 성적서가 동봉됩니다.'],
+      ['Q. 문의는 어디로 하면 되나요?', 'A. 스토어 Q&A 또는 카카오톡 채널로 언제든 문의해 주세요.']
+    ];
+    for (var w = 0; w < 2; w++) {
+      var fy2 = 1664 + w * 96;
+      o.push(R(430, fy2, 760, 86, { fill: '#ffffff', rx: 16, stroke: '#fed7aa', strokeWidth: 2 }));
+      o.push(TXT(faq2[w][0], 430, fy2 - 18, 690, { fontFamily: 'SUIT Variable', fontSize: 23, fontWeight: 800, fill: '#1c1917', textAlign: 'left' }));
+      o.push(TXT(faq2[w][1], 430, fy2 + 18, 690, { fontFamily: 'Pretendard Variable', fontSize: 19, fontWeight: 400, fill: '#57534e', textAlign: 'left' }));
+    }
+    o.push(R(430, 1900, 760, 150, { fill: '#ffffff', stroke: '#fdba74', strokeWidth: 2, rx: 24 }));
+    o.push(TXT('30일 안심 보장', 240, 1876, 300, { fontFamily: 'SUIT Variable', fontSize: 30, fontWeight: 900, fill: '#c2410c', textAlign: 'left' }));
+    o.push(TXT('제품에 만족하지 못하셨다면 30일 이내 전액 환불해 드립니다.', 430, 1934, 680, { fontFamily: 'Pretendard Variable', fontSize: 21, fontWeight: 500, fill: '#57534e', textAlign: 'left' }));
+    o.push(TXT('지금 특가로 만나보세요', 430, 2060, 760, { fontFamily: 'SUIT Variable', fontSize: 48, fontWeight: 900, fill: '#1c1917', textAlign: 'center' }));
+    o.push(TXT('29,900원', 430, 2160, 500, { fontFamily: 'Paperlogy', fontSize: 88, fontWeight: 900, fill: '#c2410c', textAlign: 'center' }));
+    o.push(R(430, 2262, 460, 86, { fill: '#c2410c', rx: 43 }));
+    o.push(TXT('구매하기 →', 430, 2262, 420, { fontFamily: 'SUIT Variable', fontSize: 34, fontWeight: 900, fill: '#ffffff', textAlign: 'center' }));
+    o.push(TXT('· 배송 : 결제 후 1~2일 이내 출고 · 교환/반품 : 수령 후 7일 이내', 430, 2342, 780, { fontFamily: 'Pretendard Variable', fontSize: 19, fontWeight: 400, fill: '#78716c', textAlign: 'center' }));
+    return { slides: [slide(solid('#ffffff'), o)] };
+  };
+
+  /* ---------- 홍보물: 인스타 4:5 카드뉴스 (표지+본문 2장) ---------- */
+  builders['cardnews-instagram'] = function () {
+    var slides = [];
+    var s1 = [
+      R(540, 675, 1000, 1270, { fill: '', stroke: '#fb7185', strokeWidth: 3, rx: 28 }),
+      TXT('01', 150, 112, 200, { fontFamily: 'Nanum Myeongjo', fontSize: 72, fontWeight: 800, fill: '#e11d48', textAlign: 'left' }),
+      TXT('CARD NEWS', 420, 120, 400, { fontFamily: 'SUIT Variable', fontSize: 24, fontWeight: 800, fill: '#be123c', textAlign: 'left', charSpacing: 160 }),
+      TXT('알고 있으면\n돈이 되는\n3가지 습관', 540, 362, 900, { fontFamily: 'Nanum Myeongjo', fontSize: 94, fontWeight: 800, fill: '#1c1917', textAlign: 'center', lineHeight: 1.18 }),
+      TXT('@my_account', 540, 1270, 600, { fontFamily: 'Pretendard Variable', fontSize: 28, fontWeight: 600, fill: '#9f1239', textAlign: 'center' })
+    ];
+    addAll(s1, photoSlot(540, 790, 840, 480, { rx: 30, border: '#fda4af', fill: '#ffffff', label: '대표 사진', labelColor: '#fb7185', icon: '#fda4af' }));
+    addAll(s1, [R(540, 1150, 480, 96, { fill: '#e11d48', rx: 48 }), TXT('넘겨서 확인하세요  →', 540, 1150, 440, { fontFamily: 'SUIT Variable', fontSize: 34, fontWeight: 800, fill: '#ffffff', textAlign: 'center' })]);
+    slides.push(slide(grad('#fff1f2', '#ffe4e6', 160), s1));
+    var s2 = [
+      R(540, 675, 1000, 1270, { fill: '', stroke: '#fecdd3', strokeWidth: 3, rx: 28 }),
+      TXT('02 · 본문', 150, 130, 240, { fontFamily: 'SUIT Variable', fontSize: 24, fontWeight: 800, fill: '#e11d48', textAlign: 'left' }),
+      TXT('지금 바로 실천할 수 있는\n세 가지 방법', 540, 262, 900, { fontFamily: 'Nanum Myeongjo', fontSize: 66, fontWeight: 800, fill: '#1c1917', textAlign: 'center', lineHeight: 1.25 })
+    ];
+    var items = [
+      ['하루 10분 정리 습관', '아침에 눈을 뜨자마자 오늘 할 일 3가지만 적어보세요.'],
+      ['고정비부터 점검하기', '구독 서비스와 통신비를 매달 첫 주에 한 번씩 확인합니다.'],
+      ['작은 성공 기록하기', '잘한 일 한 줄을 메모하면 다음 선택이 쉬워집니다.']
+    ];
+    for (var i = 0; i < 3; i++) {
+      var y = 520 + i * 230;
+      s2.push(E(190, y, 96, 96, { fill: '#e11d48' }));
+      s2.push(TXT('0' + (i + 1), 190, y, 90, { fontFamily: 'Paperlogy', fontSize: 42, fontWeight: 900, fill: '#ffffff', textAlign: 'center' }));
+      s2.push(TXT(items[i][0], 600, y - 30, 660, { fontFamily: 'Nanum Myeongjo', fontSize: 42, fontWeight: 800, fill: '#1c1917', textAlign: 'left' }));
+      s2.push(TXT(items[i][1], 600, y + 28, 660, { fontFamily: 'Pretendard Variable', fontSize: 24, fontWeight: 400, fill: '#57534e', textAlign: 'left', lineHeight: 1.45 }));
+      if (i < 2) s2.push(R(540, y + 115, 860, 2, { fill: '#fecdd3' }));
+    }
+    s2.push(TXT('저장해두고 하나씩 해보세요!', 540, 1160, 800, { fontFamily: 'SUIT Variable', fontSize: 36, fontWeight: 800, fill: '#e11d48', textAlign: 'center' }));
+    s2.push(TXT('@my_account', 540, 1270, 600, { fontFamily: 'Pretendard Variable', fontSize: 28, fontWeight: 600, fill: '#9f1239', textAlign: 'center' }));
+    slides.push(slide(solid('#ffffff'), s2));
+    return { slides: slides };
+  };
+
+  /* ---------- 홍보물: 2027 신년·설날 이벤트 배너 ---------- */
+  builders['newyear-banner'] = function () {
+    var o = [];
+    o.push(E(1080, 90, 320, 320, { fill: 'rgba(247,201,72,0.14)' }));
+    o.push(E(90, 560, 260, 260, { fill: 'rgba(247,201,72,0.10)' }));
+    o.push(R(600, 314, 1150, 580, { fill: '', stroke: 'rgba(247,201,72,0.55)', strokeWidth: 3, rx: 26 }));
+    o.push(R(182, 82, 244, 48, { fill: '#f7c948', rx: 24 }));
+    o.push(TXT('2027 신년 이벤트', 182, 82, 226, { fontFamily: 'Pretendard Variable', fontSize: 21, fontWeight: 800, fill: '#7f1414', textAlign: 'center' }));
+    o.push(TXT('새해 복 많이 받으세요', 390, 162, 660, { fontFamily: 'Nanum Myeongjo', fontSize: 58, fontWeight: 800, fill: '#fff8ec', textAlign: 'left', lineHeight: 1.15 }));
+    o.push(TXT('신년 맞이 최대 30% 할인 쿠폰', 390, 240, 660, { fontFamily: 'Bagel Fat One', fontSize: 42, fontWeight: 400, fill: '#f7c948', textAlign: 'left' }));
+    o.push(TXT('1월 1일 ~ 1월 31일 · 전 품목 대상', 390, 298, 660, { fontFamily: 'Pretendard Variable', fontSize: 26, fontWeight: 500, fill: '#f0cdbf', textAlign: 'left' }));
+    o.push(R(220, 420, 320, 76, { fill: '#f7c948', rx: 38 }));
+    o.push(TXT('쿠폰 받아가기 →', 220, 420, 292, { fontFamily: 'Pretendard Variable', fontSize: 28, fontWeight: 900, fill: '#7f1414', textAlign: 'center' }));
+    addAll(o, photoSlot(960, 330, 330, 400, { rx: 24, border: '#f7c948', fill: 'rgba(255,255,255,0.08)', label: '상품 사진', labelColor: '#f7c948', icon: '#f7c948' }));
+    o.push(PATH(D.BURST, 800, 150, { fill: '#f7c948', scaleX: 1.7, scaleY: 1.7, shadow: sh(8, 4) }));
+    o.push(TXT('30%', 800, 152, 140, { fontFamily: 'Paperlogy', fontSize: 40, fontWeight: 900, fill: '#7f1414', textAlign: 'center' }));
+    return { slides: [slide(grad('#7f1414', '#c1272d', 150), o)] };
+  };
+
+  /* ---------- 홍보물: 고객 후기·별점 강조 카드 ---------- */
+  builders['review-card'] = function () {
+    var o = [];
+    o.push(R(540, 540, 1000, 1000, { fill: '#ffffff', stroke: '#e7e5e4', strokeWidth: 2, rx: 40 }));
+    o.push(R(230, 90, 340, 58, { fill: '#18181b', rx: 29 }));
+    o.push(TXT('REAL REVIEW', 230, 90, 310, { fontFamily: 'Gmarket Sans', fontSize: 26, fontWeight: 700, fill: '#ffffff', textAlign: 'center', charSpacing: 60 }));
+    o.push(TXT('실구매자 98% 만족', 790, 90, 400, { fontFamily: 'Pretendard Variable', fontSize: 27, fontWeight: 800, fill: '#5B5BD6', textAlign: 'center' }));
+    o.push(TXT('★★★★★', 540, 210, 700, { fontSize: 96, fill: '#f59e0b', textAlign: 'center' }));
+    o.push(TXT('5.0', 540, 300, 300, { fontFamily: 'Gmarket Sans', fontSize: 70, fontWeight: 700, fill: '#18181b', textAlign: 'center' }));
+    o.push(TXT('“정말 만족스러워요. 포장도 꼼꼼하고\n배송도 빨라서 또 구매할게요!”', 540, 465, 860, { fontFamily: 'Gowun Batang', fontSize: 46, fontWeight: 700, fill: '#27272a', textAlign: 'center', lineHeight: 1.5 }));
+    o.push(E(300, 720, 100, 100, { fill: '#ede9fe' }));
+    o.push(TXT('김', 300, 720, 100, { fontFamily: 'Pretendard Variable', fontSize: 42, fontWeight: 800, fill: '#5B5BD6', textAlign: 'center' }));
+    o.push(TXT('김** 님 · 구매 인증 후기', 650, 700, 600, { fontFamily: 'Pretendard Variable', fontSize: 30, fontWeight: 800, fill: '#18181b', textAlign: 'left' }));
+    o.push(TXT('2026. 12. 24 · 옵션 : 기본형', 650, 744, 600, { fontFamily: 'Pretendard Variable', fontSize: 23, fontWeight: 500, fill: '#71717a', textAlign: 'left' }));
+    o.push(TXT('강력 추천!', 860, 880, 300, { fontFamily: 'Single Day', fontSize: 60, fontWeight: 400, fill: '#e11d48', textAlign: 'center', angle: -8 }));
+    o.push(TXT('#재구매 #만족 #포토리뷰', 540, 960, 800, { fontFamily: 'Pretendard Variable', fontSize: 26, fontWeight: 600, fill: '#a1a1aa', textAlign: 'center' }));
+    return { slides: [slide(grad('#f5f3ff', '#fdf2f8', 160), o)] };
+  };
+
+  /* ---------- 홍보물: 당근·동네 매장 홍보 전단 (4:5) ---------- */
+  builders['local-flyer'] = function () {
+    var o = [];
+    o.push(R(540, 675, 1020, 1290, { fill: '#fffdf7', stroke: '#f3d9a4', strokeWidth: 3, rx: 30 }));
+    o.push(E(860, 190, 300, 300, { fill: '#fde68a', opacity: 0.55 }));
+    o.push(R(200, 96, 300, 58, { fill: '#16a34a', rx: 29 }));
+    o.push(TXT('동네 이웃 환영', 200, 96, 280, { fontFamily: 'Wanted Sans Variable', fontSize: 26, fontWeight: 800, fill: '#ffffff', textAlign: 'center' }));
+    o.push(TXT('우리 동네\n단골 가게', 540, 234, 900, { fontFamily: 'Jua', fontSize: 108, fontWeight: 400, fill: '#1c1917', textAlign: 'center', lineHeight: 1.08 }));
+    o.push(TXT('오픈 기념 이웃님들께 10% 할인', 540, 392, 860, { fontFamily: 'Wanted Sans Variable', fontSize: 34, fontWeight: 700, fill: '#15803d', textAlign: 'center' }));
+    addAll(o, photoSlot(540, 652, 760, 370, { rx: 28, border: '#f3d9a4', fill: '#ffffff', label: '매장 / 대표 메뉴 사진', labelColor: '#b45309', icon: '#f3d9a4' }));
+    o.push(R(540, 950, 820, 210, { fill: '#ffffff', stroke: '#f3d9a4', strokeWidth: 2, rx: 24 }));
+    var info = [['영업시간', '매일 10:00 – 21:00 (월요일 휴무)'], ['위치', '동네 상가 1층 · 매장 주소를 입력하세요'], ['혜택', '당근 이웃 인증 시 음료 쿠폰 증정']];
+    for (var i = 0; i < 3; i++) {
+      var y = 896 + i * 54;
+      o.push(TXT(info[i][0], 214, y, 128, { fontFamily: 'Wanted Sans Variable', fontSize: 24, fontWeight: 800, fill: '#b45309', textAlign: 'left' }));
+      o.push(TXT(info[i][1], 590, y, 500, { fontFamily: 'Wanted Sans Variable', fontSize: 23, fontWeight: 500, fill: '#292524', textAlign: 'left' }));
+    }
+    o.push(R(540, 1130, 620, 92, { fill: '#16a34a', rx: 46, shadow: sh(12, 6, 'rgba(22,163,74,0.3)', 0.5) }));
+    o.push(TXT('이웃 할인 받고 방문하기 →', 540, 1130, 580, { fontFamily: 'Wanted Sans Variable', fontSize: 34, fontWeight: 800, fill: '#ffffff', textAlign: 'center' }));
+    o.push(TXT('가족끼리, 친구끼리 편하게 오세요~', 540, 1220, 800, { fontFamily: 'Cute Font', fontSize: 40, fontWeight: 400, fill: '#b45309', textAlign: 'center' }));
+    o.push(TXT('문의 · DM 또는 매장 번호를 입력하세요', 540, 1286, 800, { fontFamily: 'Wanted Sans Variable', fontSize: 24, fontWeight: 500, fill: '#78716c', textAlign: 'center' }));
+    return { slides: [slide(solid('#fef3c7'), o)] };
+  };
+
+  /* ---------- PPT: 모던 피치덱 제안서 세트 (4장) ---------- */
+  builders['ppt-pitch'] = function () {
+    var slides = [];
+    /* S1 표지 */
+    slides.push(slide(grad('#0f0e2b', '#312e81', 150), [
+      E(1120, 120, 420, 420, { fill: 'rgba(99,102,241,0.30)' }),
+      E(120, 640, 320, 320, { fill: 'rgba(245,158,11,0.16)' }),
+      R(80, 360, 12, 560, { fill: '#818cf8', rx: 6 }),
+      TXT('PITCH DECK 2027', 420, 152, 560, { fontFamily: 'IBM Plex Sans KR', fontSize: 24, fontWeight: 700, fill: '#a5b4fc', textAlign: 'left', charSpacing: 140 }),
+      TXT('아이디어를\n사업으로 만드는\n제안서', 460, 320, 760, { fontFamily: 'Paperlogy', fontSize: 86, fontWeight: 900, fill: '#ffffff', textAlign: 'left', lineHeight: 1.12 }),
+      TXT('문제 인식부터 실행 계획·기대 효과까지 한 장에', 450, 496, 720, { fontFamily: 'Pretendard Variable', fontSize: 28, fontWeight: 500, fill: '#c7d2fe', textAlign: 'left' }),
+      TXT('발표자 · 팀 이름을 입력하세요   |   2027. 01', 400, 590, 600, { fontFamily: 'Pretendard Variable', fontSize: 24, fontWeight: 600, fill: '#fde68a', textAlign: 'left' }),
+      PATH(D.ARROW, 1040, 420, { fill: '#facc15', scaleX: 1.5, scaleY: 1.5 })
+    ]));
+    /* S2 핵심 요약 3카드 */
+    var s2 = [
+      TXT('01 · 핵심 요약', 220, 74, 360, { fontFamily: 'Paperlogy', fontSize: 24, fontWeight: 900, fill: '#4f46e5', textAlign: 'left' }),
+      TXT('한눈에 보는 우리의 제안', 500, 118, 900, { fontFamily: 'Pretendard Variable', fontSize: 46, fontWeight: 900, fill: '#0f172a', textAlign: 'left' })
+    ];
+    var cards = [['01', '문제', '지금 고객이 겪는\n가장 큰 불편은 무엇인가'], ['02', '해결', '우리만의 방식으로\n이 문제를 어떻게 푸는가'], ['03', '효과', '도입 후 어떤 숫자가\n바뀌는지 보여줍니다']];
+    for (var i = 0; i < 3; i++) {
+      var cx = 250 + i * 390;
+      s2.push(R(cx, 386, 360, 396, { fill: '#ffffff', stroke: '#e2e8f0', strokeWidth: 2, rx: 24 }));
+      s2.push(E(cx, 260, 72, 72, { fill: '#4f46e5' }));
+      s2.push(TXT(cards[i][0], cx, 260, 70, { fontFamily: 'Paperlogy', fontSize: 30, fontWeight: 900, fill: '#ffffff', textAlign: 'center' }));
+      s2.push(TXT(cards[i][1], cx, 338, 300, { fontFamily: 'Paperlogy', fontSize: 38, fontWeight: 900, fill: '#0f172a', textAlign: 'center' }));
+      s2.push(TXT(cards[i][2], cx, 440, 300, { fontFamily: 'Pretendard Variable', fontSize: 24, fontWeight: 400, fill: '#64748b', textAlign: 'center', lineHeight: 1.5 }));
+    }
+    s2.push(R(640, 644, 1100, 64, { fill: '#eef2ff', rx: 32 }));
+    s2.push(TXT('3가지 축을 12주 안에 검증합니다', 640, 644, 1000, { fontFamily: 'Paperlogy', fontSize: 28, fontWeight: 800, fill: '#3730a3', textAlign: 'center' }));
+    slides.push(slide(solid('#f8fafc'), s2));
+    /* S3 데이터 */
+    var s3 = [
+      TXT('02 · 데이터', 180, 70, 300, { fontFamily: 'Paperlogy', fontSize: 24, fontWeight: 900, fill: '#4f46e5', textAlign: 'left' }),
+      TXT('숫자로 보는 기대 효과', 460, 116, 800, { fontFamily: 'Pretendard Variable', fontSize: 46, fontWeight: 900, fill: '#0f172a', textAlign: 'left' }),
+      TXT('1,200만', 260, 250, 360, { fontFamily: 'IBM Plex Sans KR', fontSize: 72, fontWeight: 700, fill: '#4f46e5', textAlign: 'center' }),
+      TXT('연간 절감 비용', 260, 316, 320, { fontFamily: 'Pretendard Variable', fontSize: 24, fontWeight: 600, fill: '#64748b', textAlign: 'center' }),
+      TXT('48%', 640, 250, 300, { fontFamily: 'IBM Plex Sans KR', fontSize: 72, fontWeight: 700, fill: '#4f46e5', textAlign: 'center' }),
+      TXT('업무 시간 단축', 640, 316, 320, { fontFamily: 'Pretendard Variable', fontSize: 24, fontWeight: 600, fill: '#64748b', textAlign: 'center' }),
+      TXT('3.2배', 1020, 250, 300, { fontFamily: 'IBM Plex Sans KR', fontSize: 72, fontWeight: 700, fill: '#4f46e5', textAlign: 'center' }),
+      TXT('매출 성장률', 1020, 316, 320, { fontFamily: 'Pretendard Variable', fontSize: 24, fontWeight: 600, fill: '#64748b', textAlign: 'center' }),
+      R(640, 604, 1040, 2, { fill: '#e2e8f0' })
+    ];
+    var barH = [90, 130, 170, 210, 250], barC = ['#c7d2fe', '#a5b4fc', '#818cf8', '#6366f1', '#4f46e5'], barL = ['1월', '2월', '3월', '4월', '5월'];
+    for (var b = 0; b < 5; b++) {
+      var bx = 250 + b * 195;
+      s3.push(R(bx, 604 - barH[b] / 2, 110, barH[b], { fill: barC[b], rx: 10 }));
+      s3.push(TXT(barL[b], bx, 630, 120, { fontFamily: 'Pretendard Variable', fontSize: 20, fontWeight: 600, fill: '#64748b', textAlign: 'center' }));
+    }
+    s3.push(R(640, 680, 1000, 44, { fill: '#fef3c7', rx: 22 }));
+    s3.push(TXT('※ 예상 수치는 시장 조사와 자체 테스트를 바탕으로 한 목표치입니다', 640, 680, 950, { fontFamily: 'Pretendard Variable', fontSize: 20, fontWeight: 600, fill: '#92400e', textAlign: 'center' }));
+    slides.push(slide(solid('#ffffff'), s3));
+    /* S4 요약 */
+    var s4 = [
+      TXT('03 · 요약', 640, 70, 300, { fontFamily: 'Paperlogy', fontSize: 24, fontWeight: 900, fill: '#a5b4fc', textAlign: 'center' }),
+      TXT('오늘 결정할 세 가지', 640, 136, 900, { fontFamily: 'Paperlogy', fontSize: 56, fontWeight: 900, fill: '#ffffff', textAlign: 'center' })
+    ];
+    var asks = ['3개월 안에 핵심 기능 1차 버전 출시', '담당자 2명과 예산 1,000만 원 확보', '6개월 뒤 매출 3배 성장 검증'];
+    for (var r = 0; r < 3; r++) {
+      var ry = 290 + r * 108;
+      s4.push(R(640, ry, 980, 92, { fill: 'rgba(255,255,255,0.08)', rx: 20 }));
+      s4.push(E(210, ry, 56, 56, { fill: '#facc15' }));
+      s4.push(TXT(String(r + 1), 210, ry, 54, { fontFamily: 'Paperlogy', fontSize: 26, fontWeight: 900, fill: '#0f0e2b', textAlign: 'center' }));
+      s4.push(TXT(asks[r], 700, ry, 790, { fontFamily: 'Pretendard Variable', fontSize: 30, fontWeight: 700, fill: '#ffffff', textAlign: 'left' }));
+    }
+    s4.push(R(640, 626, 580, 76, { fill: '#facc15', rx: 38 }));
+    s4.push(TXT('함께 시작해요 →  contact@example.com', 640, 626, 540, { fontFamily: 'Paperlogy', fontSize: 24, fontWeight: 800, fill: '#0f0e2b', textAlign: 'center' }));
+    slides.push(slide(grad('#0f0e2b', '#312e81', 150), s4));
+    return { slides: slides };
+  };
+
+  /* ---------- PPT: 원데이 클래스·강의 요약 세트 (4장) ---------- */
+  builders['ppt-class'] = function () {
+    var slides = [];
+    /* S1 표지 */
+    slides.push(slide(grad('#fff7ed', '#ffedd5', 150), [
+      E(1120, 600, 360, 360, { fill: 'rgba(249,115,22,0.16)' }),
+      E(1000, 90, 200, 200, { fill: 'rgba(249,115,22,0.12)' }),
+      R(120, 360, 16, 520, { fill: '#ea580c', rx: 8 }),
+      TXT('ONE DAY CLASS', 420, 150, 520, { fontFamily: 'Hahmlet', fontSize: 24, fontWeight: 800, fill: '#c2410c', textAlign: 'left', charSpacing: 140 }),
+      TXT('처음 배우는\n드로잉 원데이 클래스', 600, 318, 880, { fontFamily: 'Hahmlet', fontSize: 80, fontWeight: 800, fill: '#1c1917', textAlign: 'left', lineHeight: 1.16 }),
+      TXT('손이 처음이어도 괜찮아요 · 재료 전부 제공', 510, 468, 700, { fontFamily: 'Pretendard Variable', fontSize: 30, fontWeight: 500, fill: '#7c2d12', textAlign: 'left' }),
+      R(370, 566, 420, 62, { fill: '#1c1917', rx: 31 }),
+      TXT('2027. 01. 18(일) 14:00 · 2시간', 370, 566, 396, { fontFamily: 'Pretendard Variable', fontSize: 23, fontWeight: 700, fill: '#ffffff', textAlign: 'center' }),
+      TXT('장소 · 동네 공방 2층 | 정원 8명', 885, 566, 560, { fontFamily: 'Pretendard Variable', fontSize: 24, fontWeight: 600, fill: '#9a3412', textAlign: 'left' })
+    ]));
+    /* S2 커리큘럼 */
+    var s2 = [
+      TXT('CURRICULUM', 220, 72, 320, { fontFamily: 'Hahmlet', fontSize: 22, fontWeight: 800, fill: '#ea580c', textAlign: 'left', charSpacing: 120 }),
+      TXT('2시간 수업은 이렇게 진행됩니다', 500, 118, 900, { fontFamily: 'Hahmlet', fontSize: 44, fontWeight: 800, fill: '#1c1917', textAlign: 'left' }),
+      R(640, 330, 1080, 4, { fill: '#fed7aa', rx: 2 })
+    ];
+    var steps = [
+      ['준비 · 재료 소개', '재료와 도구를 하나씩 짚어보고\n손을 풀어봅니다.'],
+      ['기초 선 연습', '직선과 곡선을 부드럽게\n그리는 감각을 익혀요.'],
+      ['주제 표현하기', '오늘의 주제를 내 방식으로\n자유롭게 표현합니다.'],
+      ['완성 · 피드백', '작품을 마무리하고\n서로의 그림을 나눠요.']
+    ];
+    for (var i = 0; i < 4; i++) {
+      var sx = 190 + i * 300;
+      s2.push(E(sx, 330, 72, 72, { fill: '#ea580c' }));
+      s2.push(TXT('0' + (i + 1), sx, 330, 68, { fontFamily: 'Paperlogy', fontSize: 30, fontWeight: 900, fill: '#ffffff', textAlign: 'center' }));
+      s2.push(TXT(steps[i][0], sx, 440, 260, { fontFamily: 'Hahmlet', fontSize: 30, fontWeight: 800, fill: '#1c1917', textAlign: 'center' }));
+      s2.push(TXT(steps[i][1], sx, 520, 250, { fontFamily: 'Pretendard Variable', fontSize: 22, fontWeight: 400, fill: '#78716c', textAlign: 'center', lineHeight: 1.45 }));
+    }
+    s2.push(R(640, 640, 1000, 60, { fill: '#fff7ed', rx: 30 }));
+    s2.push(TXT('그림이 처음이어도 완성작을 가져갈 수 있도록 1:1로 도와드려요', 640, 640, 940, { fontFamily: 'Pretendard Variable', fontSize: 24, fontWeight: 600, fill: '#c2410c', textAlign: 'center' }));
+    slides.push(slide(solid('#ffffff'), s2));
+    /* S3 핵심 포인트 3카드 */
+    var s3 = [
+      TXT('POINT', 640, 72, 300, { fontFamily: 'Hahmlet', fontSize: 22, fontWeight: 800, fill: '#ea580c', textAlign: 'center', charSpacing: 120 }),
+      TXT('이 클래스가 특별한 이유', 640, 124, 900, { fontFamily: 'Hahmlet', fontSize: 46, fontWeight: 800, fill: '#1c1917', textAlign: 'center' })
+    ];
+    var pts = [['1:1 밀착 피드백', '정원 8명 소수 정예로\n한 명 한 명 직접 봐드려요', '✎'], ['재료비 0원', '모든 재료와 도구를\n무료로 준비해 드립니다', '✦'], ['완성작 선물', '완성한 그림은 액자에 담아\n가져가실 수 있어요', '★']];
+    for (var p = 0; p < 3; p++) {
+      var px = 250 + p * 390;
+      s3.push(R(px, 410, 350, 420, { fill: '#ffffff', rx: 24, shadow: sh(16, 8, 'rgba(234,88,12,0.14)', 0.5) }));
+      s3.push(TXT(pts[p][2], px, 280, 140, { fontSize: 60, fill: '#ea580c', textAlign: 'center' }));
+      s3.push(TXT(pts[p][0], px, 370, 300, { fontFamily: 'Hahmlet', fontSize: 32, fontWeight: 800, fill: '#1c1917', textAlign: 'center' }));
+      s3.push(TXT(pts[p][1], px, 468, 290, { fontFamily: 'Pretendard Variable', fontSize: 23, fontWeight: 400, fill: '#78716c', textAlign: 'center', lineHeight: 1.5 }));
+    }
+    slides.push(slide(grad('#fff7ed', '#ffffff', 180), s3));
+    /* S4 신청 안내 */
+    var s4 = [
+      E(1090, 130, 300, 300, { fill: 'rgba(234,88,12,0.28)' }),
+      TXT('신청 안내', 640, 92, 600, { fontFamily: 'Hahmlet', fontSize: 30, fontWeight: 800, fill: '#fdba74', textAlign: 'center' }),
+      TXT('어렵지 않아요, 오늘 신청하세요', 640, 168, 1000, { fontFamily: 'Hahmlet', fontSize: 56, fontWeight: 800, fill: '#ffffff', textAlign: 'center' }),
+      R(640, 370, 900, 250, { fill: 'rgba(255,255,255,0.07)', stroke: 'rgba(253,186,116,0.4)', strokeWidth: 2, rx: 24 })
+    ];
+    var rows = [['수강료', '45,000원 (재료비 포함)'], ['일시', '2027. 01. 18(일) 14:00 – 16:00'], ['장소', '동네 공방 2층 (주소를 입력하세요)'], ['신청', 'DM 또는 링크로 이름·연락처를 보내주세요']];
+    for (var r = 0; r < 4; r++) {
+      var yy = 300 + r * 54;
+      s4.push(TXT(rows[r][0], 278, yy, 150, { fontFamily: 'Pretendard Variable', fontSize: 24, fontWeight: 800, fill: '#fdba74', textAlign: 'left' }));
+      s4.push(TXT(rows[r][1], 700, yy, 620, { fontFamily: 'Pretendard Variable', fontSize: 24, fontWeight: 500, fill: '#ffffff', textAlign: 'left' }));
+    }
+    s4.push(R(640, 574, 420, 78, { fill: '#ea580c', rx: 39 }));
+    s4.push(TXT('지금 신청하기 →', 640, 574, 380, { fontFamily: 'Hahmlet', fontSize: 32, fontWeight: 800, fill: '#ffffff', textAlign: 'center' }));
+    s4.push(TXT('@my_class · DM 주세요', 640, 664, 900, { fontFamily: 'Pretendard Variable', fontSize: 22, fontWeight: 500, fill: '#fdba74', textAlign: 'center' }));
+    slides.push(slide(grad('#1c1917', '#431407', 150), s4));
+    return { slides: slides };
+  };
+
+  /* ---------- 디지털: 크몽·탈잉 서비스 대표 이미지 (1:1) ---------- */
+  builders['kmong-service'] = function () {
+    var o = [];
+    o.push(E(900, 170, 420, 420, { fill: 'rgba(91,91,214,0.10)' }));
+    o.push(E(120, 940, 360, 360, { fill: 'rgba(245,158,11,0.12)' }));
+    o.push(R(540, 540, 1000, 1000, { fill: '#ffffff', stroke: '#e4e4f7', strokeWidth: 3, rx: 40, shadow: sh(20, 10, 'rgba(24,24,27,0.08)', 0.5) }));
+    o.push(R(210, 96, 300, 56, { fill: '#5B5BD6', rx: 28 }));
+    o.push(TXT('전문가 서비스', 210, 96, 280, { fontFamily: 'Gmarket Sans', fontSize: 26, fontWeight: 700, fill: '#ffffff', textAlign: 'center' }));
+    o.push(TXT('빠른 납기 · 1:1 소통', 800, 96, 380, { fontFamily: 'Pretendard Variable', fontSize: 24, fontWeight: 700, fill: '#5B5BD6', textAlign: 'center' }));
+    o.push(TXT('로고 · 상세페이지\n디자인해 드립니다', 540, 250, 880, { fontFamily: 'Gmarket Sans', fontSize: 76, fontWeight: 700, fill: '#18181b', textAlign: 'center', lineHeight: 1.24 }));
+    addAll(o, photoSlot(220, 520, 300, 260, { rx: 20, border: '#c7c7f2', fill: '#f6f6fe', label: '작업물 1', labelColor: '#5B5BD6', icon: '#c7c7f2', fontSize: 19 }));
+    addAll(o, photoSlot(540, 520, 300, 260, { rx: 20, border: '#c7c7f2', fill: '#f6f6fe', label: '작업물 2', labelColor: '#5B5BD6', icon: '#c7c7f2', fontSize: 19 }));
+    addAll(o, photoSlot(860, 520, 300, 260, { rx: 20, border: '#c7c7f2', fill: '#f6f6fe', label: '작업물 3', labelColor: '#5B5BD6', icon: '#c7c7f2', fontSize: 19 }));
+    var chips = ['시안 2종', '수정 3회', '납기 3일'];
+    for (var i = 0; i < 3; i++) {
+      var x = 250 + i * 290;
+      o.push(R(x, 706, 240, 58, { fill: '#f6f6fe', stroke: '#c7c7f2', strokeWidth: 2, rx: 29 }));
+      o.push(TXT('✓ ' + chips[i], x, 706, 220, { fontFamily: 'Pretendard Variable', fontSize: 24, fontWeight: 800, fill: '#4f46e5', textAlign: 'center' }));
+    }
+    o.push(TXT('5만 원부터', 330, 830, 440, { fontFamily: 'Paperlogy', fontSize: 86, fontWeight: 900, fill: '#5B5BD6', textAlign: 'center' }));
+    o.push(TXT('작업 범위에 따라 견적이 달라질 수 있어요', 330, 902, 480, { fontFamily: 'Pretendard Variable', fontSize: 22, fontWeight: 500, fill: '#71717a', textAlign: 'center' }));
+    o.push(R(820, 840, 280, 84, { fill: '#18181b', rx: 42 }));
+    o.push(TXT('문의하기 →', 820, 840, 250, { fontFamily: 'Gmarket Sans', fontSize: 32, fontWeight: 700, fill: '#ffffff', textAlign: 'center' }));
+    o.push(TXT('@expert_id · 포트폴리오 링크를 넣어보세요', 540, 968, 800, { fontFamily: 'Pretendard Variable', fontSize: 23, fontWeight: 500, fill: '#a1a1aa', textAlign: 'center' }));
+    return { slides: [slide(grad('#f5f5fe', '#eef2ff', 160), o)] };
+  };
+
+  /* ---------- 디지털: 앱·웹게임 스토어 홍보 배너 (1.91:1) ---------- */
+  builders['app-promo'] = function () {
+    var o = [];
+    o.push(E(1060, 100, 320, 320, { fill: 'rgba(124,58,237,0.30)' }));
+    o.push(E(60, 600, 260, 260, { fill: 'rgba(236,72,153,0.18)' }));
+    o.push(R(930, 314, 268, 520, { fill: '#0f0f23', rx: 42, shadow: sh(20, 10, 'rgba(0,0,0,0.45)', 0.6) }));
+    o.push(R(930, 314, 232, 480, { fill: gradFill(['#6366f1', '#ec4899'], 150), rx: 30 }));
+    o.push(R(930, 96, 70, 10, { fill: '#27272a', rx: 5 }));
+    o.push(R(930, 290, 120, 120, { fill: '#ffffff', rx: 30, shadow: sh(10, 5, 'rgba(0,0,0,0.3)', 0.5) }));
+    o.push(TXT('★', 930, 290, 100, { fontFamily: 'Paperlogy', fontSize: 70, fontWeight: 900, fill: '#7c3aed', textAlign: 'center' }));
+    o.push(TXT('NEW GAME', 930, 410, 200, { fontFamily: 'Wanted Sans Variable', fontSize: 24, fontWeight: 800, fill: '#ffffff', textAlign: 'center', charSpacing: 60 }));
+    o.push(TXT('무료로 즐기기', 930, 460, 200, { fontFamily: 'Wanted Sans Variable', fontSize: 22, fontWeight: 500, fill: '#e9d5ff', textAlign: 'center' }));
+    o.push(R(150, 104, 230, 52, { fill: '#facc15', rx: 26 }));
+    o.push(TXT('신작 앱 출시', 150, 104, 214, { fontFamily: 'Wanted Sans Variable', fontSize: 24, fontWeight: 800, fill: '#1e1b4b', textAlign: 'center' }));
+    o.push(TXT('손안에서 즐기는\n3D 캐주얼 게임', 370, 218, 640, { fontFamily: 'Wanted Sans Variable', fontSize: 72, fontWeight: 900, fill: '#ffffff', textAlign: 'left', lineHeight: 1.14 }));
+    o.push(TXT('설치 없이 브라우저에서 바로 시작', 380, 344, 600, { fontFamily: 'Wanted Sans Variable', fontSize: 28, fontWeight: 500, fill: '#ddd6fe', textAlign: 'left' }));
+    o.push(R(250, 446, 340, 78, { fill: '#ffffff', rx: 39 }));
+    o.push(TXT('지금 무료로 플레이 →', 250, 446, 310, { fontFamily: 'Wanted Sans Variable', fontSize: 26, fontWeight: 800, fill: '#1e1b4b', textAlign: 'center' }));
+    o.push(TXT('★★★★★  4.8 · 다운로드 1만+', 360, 546, 640, { fontFamily: 'Wanted Sans Variable', fontSize: 24, fontWeight: 600, fill: '#fde68a', textAlign: 'left' }));
+    return { slides: [slide(grad('#0f0b2e', '#3b0764', 140), o)] };
+  };
+
+  /* ============================================================
      TEMPLATE REGISTRY
      ============================================================ */
   var REGISTRY = [
     /* 썸네일 */
-    { id: 'yt-impact', category: 'thumbnail', name: '임팩트 옐로우', sizeLabel: '유튜브 썸네일 16:9', w: 1280, h: 720, mode: 'single' },
-    { id: 'yt-clean', category: 'thumbnail', name: '클린 화이트', sizeLabel: '유튜브 썸네일 16:9', w: 1280, h: 720, mode: 'single' },
-    { id: 'yt-red', category: 'thumbnail', name: '속보 레드', sizeLabel: '유튜브 썸네일 16:9', w: 1280, h: 720, mode: 'single' },
-    { id: 'shorts-hook', category: 'thumbnail', name: '숏폼 후킹', sizeLabel: '쇼츠·릴스 커버 9:16', w: 1080, h: 1920, mode: 'single' },
-    { id: 'sns-sale', category: 'thumbnail', name: '세일 배지', sizeLabel: '쇼핑몰·SNS 정사각', w: 1080, h: 1080, mode: 'single' },
-    { id: 'sns-new', category: 'thumbnail', name: '신상품 미니멀', sizeLabel: '쇼핑몰·SNS 정사각', w: 1080, h: 1080, mode: 'single' },
-    { id: 'vmodel-beauty-sale', category: 'thumbnail', name: '가상 모델 뷰티·스킨케어 특가', sizeLabel: '쇼핑몰·SNS 정사각', w: 1080, h: 1080, mode: 'single', modelCut: 'kr-woman-beauty' },
+    { id: 'yt-impact', category: 'thumbnail', name: '임팩트 옐로우', sizeLabel: '유튜브 썸네일 16:9', w: 1280, h: 720, mode: 'single', popular: true, keywords: '유튜브 썸네일 임팩트 옐로우 노란 제목' },
+    { id: 'yt-clean', category: 'thumbnail', name: '클린 화이트', sizeLabel: '유튜브 썸네일 16:9', w: 1280, h: 720, mode: 'single', keywords: '유튜브 썸네일 클린 화이트 깔끔 밝은' },
+    { id: 'yt-red', category: 'thumbnail', name: '속보 레드', sizeLabel: '유튜브 썸네일 16:9', w: 1280, h: 720, mode: 'single', keywords: '유튜브 썸네일 속보 레드 긴급 충격' },
+    { id: 'shorts-hook', category: 'thumbnail', name: '숏폼 후킹', sizeLabel: '쇼츠·릴스 커버 9:16', w: 1080, h: 1920, mode: 'single', popular: true, keywords: '쇼츠 릴스 숏폼 세로 커버 후킹 유튜브' },
+    { id: 'sns-sale', category: 'thumbnail', name: '세일 배지', sizeLabel: '쇼핑몰·SNS 정사각', w: 1080, h: 1080, mode: 'single', popular: true, keywords: '쇼핑몰 SNS 세일 배지 할인 특가 정사각' },
+    { id: 'sns-new', category: 'thumbnail', name: '신상품 미니멀', sizeLabel: '쇼핑몰·SNS 정사각', w: 1080, h: 1080, mode: 'single', keywords: '신상품 미니멀 신제품 런칭 정사각 감성' },
+    { id: 'vmodel-beauty-sale', category: 'thumbnail', name: '가상 모델 뷰티·스킨케어 특가', sizeLabel: '쇼핑몰·SNS 정사각', w: 1080, h: 1080, mode: 'single', modelCut: 'kr-woman-beauty', popular: true, keywords: '가상 모델 뷰티 화장품 스킨케어 특가 AI 모델' },
+    { id: 'shorts-cover-impact', category: 'thumbnail', name: '쇼츠·릴스 후킹 커버 (블루 임팩트)', sizeLabel: '쇼츠·릴스 커버 9:16', w: 1080, h: 1920, mode: 'single', isNew: true, popular: true, keywords: '쇼츠 릴스 숏폼 세로 커버 후킹 블루 임팩트 유튜브' },
+    { id: 'blog-cover', category: 'thumbnail', name: '블로그 16:9 대표 이미지', sizeLabel: '유튜브 썸네일 16:9', w: 1280, h: 720, mode: 'single', isNew: true, popular: true, keywords: '블로그 대표 이미지 커버 네이버 티스토리 16:9 에디토리얼' },
+    { id: 'store-time-sale', category: 'thumbnail', name: '스마트스토어 타임특가·1+1 배지', sizeLabel: '쇼핑몰·SNS 정사각', w: 1080, h: 1080, mode: 'single', isNew: true, popular: true, keywords: '스마트스토어 타임특가 1+1 세일 배지 쇼핑몰 특가 무료배송 품절임박' },
+    { id: 'clean-product', category: 'thumbnail', name: '쿠팡·토스 클린 상품 강조', sizeLabel: '쇼핑몰·SNS 정사각', w: 1080, h: 1080, mode: 'single', isNew: true, keywords: '쿠팡 토스 클린 상품 강조 깔끔 미니멀 대표 이미지' },
     /* 상세페이지 */
-    { id: 'detail-clean', category: 'detail', name: '클린 민트 상세페이지', sizeLabel: '상세페이지 세로형 860×2400', w: 860, h: 2400, mode: 'detail' },
-    { id: 'detail-dark', category: 'detail', name: '임팩트 다크 상세페이지', sizeLabel: '상세페이지 세로형 860×2400', w: 860, h: 2400, mode: 'detail' },
+    { id: 'detail-clean', category: 'detail', name: '클린 민트 상세페이지', sizeLabel: '상세페이지 세로형 860×2400', w: 860, h: 2400, mode: 'detail', popular: true, keywords: '상세페이지 클린 민트 기본 상품 소개' },
+    { id: 'detail-dark', category: 'detail', name: '임팩트 다크 상세페이지', sizeLabel: '상세페이지 세로형 860×2400', w: 860, h: 2400, mode: 'detail', keywords: '상세페이지 임팩트 다크 남성 베스트셀러' },
+    { id: 'detail-ba', category: 'detail', name: 'Before/After 비교 상세페이지', sizeLabel: '상세페이지 세로형 860×2400', w: 860, h: 2400, mode: 'detail', isNew: true, popular: true, keywords: '상세페이지 비포애프터 비교 전후 전환율 개선' },
+    { id: 'detail-faq', category: 'detail', name: 'FAQ & 신뢰 인증·리뷰 상세페이지', sizeLabel: '상세페이지 세로형 860×2400', w: 860, h: 2400, mode: 'detail', isNew: true, keywords: '상세페이지 FAQ 자주묻는질문 리뷰 인증 신뢰 환불' },
     /* 홍보물 */
-    { id: 'poster-open', category: 'promo', name: '그랜드 오픈 할인 포스터', sizeLabel: '포스터·전단지 A4', w: 1240, h: 1754, mode: 'single' },
-    { id: 'poster-class', category: 'promo', name: '학원·수업 모집 포스터', sizeLabel: '포스터·전단지 A4', w: 1240, h: 1754, mode: 'single' },
-    { id: 'card-open', category: 'promo', name: '매장 오픈 카드뉴스', sizeLabel: '인스타 카드뉴스 1:1', w: 1080, h: 1080, mode: 'single' },
-    { id: 'card-menu', category: 'promo', name: '신메뉴 출시 카드뉴스', sizeLabel: '인스타 카드뉴스 4:5', w: 1080, h: 1350, mode: 'single' },
-    { id: 'banner-sale', category: 'promo', name: '겨울 시즌 특가 배너', sizeLabel: '배너 1.91:1', w: 1200, h: 628, mode: 'single' },
-    { id: 'vmodel-sea-launch', category: 'promo', name: '쇼피 동남아 신상품 런칭', sizeLabel: '인스타 카드뉴스 1:1', w: 1080, h: 1080, mode: 'single', modelCut: 'sea-woman-fashion' },
+    { id: 'poster-open', category: 'promo', name: '그랜드 오픈 할인 포스터', sizeLabel: '포스터·전단지 A4', w: 1240, h: 1754, mode: 'single', keywords: '포스터 전단지 A4 그랜드 오픈 할인 매장' },
+    { id: 'poster-class', category: 'promo', name: '학원·수업 모집 포스터', sizeLabel: '포스터·전단지 A4', w: 1240, h: 1754, mode: 'single', keywords: '포스터 학원 수업 모집 강좌 특강 겨울방학' },
+    { id: 'card-open', category: 'promo', name: '매장 오픈 카드뉴스', sizeLabel: '인스타 카드뉴스 1:1', w: 1080, h: 1080, mode: 'single', keywords: '인스타 카드뉴스 매장 오픈 신규 1:1' },
+    { id: 'card-menu', category: 'promo', name: '신메뉴 출시 카드뉴스', sizeLabel: '인스타 카드뉴스 4:5', w: 1080, h: 1350, mode: 'single', popular: true, keywords: '인스타 카드뉴스 신메뉴 출시 카페 4:5' },
+    { id: 'banner-sale', category: 'promo', name: '겨울 시즌 특가 배너', sizeLabel: '배너 1.91:1', w: 1200, h: 628, mode: 'single', keywords: '배너 겨울 시즌 특가 할인 홈페이지 상단' },
+    { id: 'vmodel-sea-launch', category: 'promo', name: '쇼피 동남아 신상품 런칭', sizeLabel: '인스타 카드뉴스 1:1', w: 1080, h: 1080, mode: 'single', modelCut: 'sea-woman-fashion', keywords: '쇼피 동남아 신상품 런칭 가상 모델 쇼피메이트' },
+    { id: 'cardnews-instagram', category: 'promo', name: '인스타 4:5 카드뉴스 (표지+본문)', sizeLabel: '인스타 카드뉴스 4:5', w: 1080, h: 1350, mode: 'slides', slides: 2, isNew: true, popular: true, keywords: '인스타 카드뉴스 표지 본문 4:5 피드 슬라이드 정보' },
+    { id: 'newyear-banner', category: 'promo', name: '2027 신년·설날 이벤트 배너', sizeLabel: '배너 1.91:1', w: 1200, h: 628, mode: 'single', isNew: true, keywords: '신년 설날 명절 이벤트 배너 새해 쿠폰 할인 2027' },
+    { id: 'review-card', category: 'promo', name: '고객 후기·별점 강조 카드', sizeLabel: '인스타 카드뉴스 1:1', w: 1080, h: 1080, mode: 'single', isNew: true, popular: true, keywords: '리뷰 후기 별점 고객 만족 카드 SNS 구매평' },
+    { id: 'local-flyer', category: 'promo', name: '당근·동네 매장 홍보 전단', sizeLabel: '인스타 카드뉴스 4:5', w: 1080, h: 1350, mode: 'single', isNew: true, keywords: '당근 전단 동네 매장 홍보 오픈 소상공인 이웃 할인' },
     /* PPT */
-    { id: 'ppt-biz', category: 'ppt', name: '미니멀 비즈니스 (5장)', sizeLabel: 'PPT 16:9 · 표지~마무리', w: 1280, h: 720, mode: 'slides' },
-    { id: 'ppt-impact', category: 'ppt', name: '임팩트 옐로우·네이비 (5장)', sizeLabel: 'PPT 16:9 · 표지~Q&A', w: 1280, h: 720, mode: 'slides' }
+    { id: 'ppt-biz', category: 'ppt', name: '미니멀 비즈니스 (5장)', sizeLabel: 'PPT 16:9 · 표지~마무리', w: 1280, h: 720, mode: 'slides', slides: 5, popular: true, keywords: 'PPT 비즈니스 사업계획 발표 미니멀 5장' },
+    { id: 'ppt-impact', category: 'ppt', name: '임팩트 옐로우·네이비 (5장)', sizeLabel: 'PPT 16:9 · 표지~Q&A', w: 1280, h: 720, mode: 'slides', slides: 5, keywords: 'PPT 임팩트 옐로우 네이비 신사업 제안 5장' },
+    { id: 'ppt-pitch', category: 'ppt', name: '모던 피치덱 제안서 세트 (4장)', sizeLabel: 'PPT 16:9 · 표지·핵심·데이터·요약', w: 1280, h: 720, mode: 'slides', slides: 4, isNew: true, popular: true, keywords: 'PPT 피치덱 제안서 사업계획 발표 데이터 차트 요약 4장' },
+    { id: 'ppt-class', category: 'ppt', name: '원데이 클래스·강의 요약 세트 (4장)', sizeLabel: 'PPT 16:9 · 표지·커리큘럼·포인트·신청', w: 1280, h: 720, mode: 'slides', slides: 4, isNew: true, keywords: 'PPT 강의 클래스 원데이 수업 커리큘럼 신청 요약 4장' },
+    /* 디지털·서비스 */
+    { id: 'kmong-service', category: 'digital', name: '크몽·탈잉 서비스 대표 이미지', sizeLabel: '쇼핑몰·SNS 정사각', w: 1080, h: 1080, mode: 'single', isNew: true, popular: true, keywords: '크몽 탈잉 숨고 외주 서비스 대표 이미지 전문가 썸네일' },
+    { id: 'app-promo', category: 'digital', name: '앱·웹게임 스토어 홍보 배너', sizeLabel: '배너 1.91:1', w: 1200, h: 628, mode: 'single', isNew: true, keywords: '앱 게임 스토어 홍보 배너 출시 다운로드 웹게임' }
   ];
 
   var cache = {};

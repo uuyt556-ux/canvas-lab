@@ -4,15 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light only">
-  <meta name="theme-color" content="#6d28d9">
+  <meta name="theme-color" content="#5B5BD6">
   <title>캔버스랩 CanvasLab — 썸네일·상세페이지·홍보물·PPT 디자인 에디터 | 원철프로그램연구소</title>
-  <meta name="description" content="썸네일, 상세페이지, 홍보물, PPT까지 브라우저에서 바로 만드는 무료 웹 디자인 에디터. 가상 모델 컷(초상권 0원) 4종과 실전 템플릿 17종, 사진과 작업물은 내 브라우저에만 저장되고 PPTX·PDF·분할 PNG로 내보낼 수 있습니다.">
+  <meta name="description" content="썸네일, 상세페이지, 홍보물, PPT까지 브라우저에서 바로 만드는 무료 웹 디자인 에디터. 실전 템플릿 31종, 상업용 무료 폰트 20종, 원클릭 컬러 테마 10종과 타이포 세트·쇼핑몰 배지·레이어·스마트 정렬을 담았습니다. 사진과 작업물은 내 브라우저에만 저장되고 PPTX·PDF·분할 PNG로 내보낼 수 있습니다.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;900&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Jua&family=Gowun+Dodum&family=Do+Hyeon&display=swap">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=IBM+Plex+Sans+KR:wght@400;600;700&family=Black+Han+Sans&family=Do+Hyeon&family=Jua&family=Bagel+Fat+One&family=Noto+Serif+KR:wght@400;600;900&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=Nanum+Myeongjo:wght@400;700;800&family=Hahmlet:wght@400;600;800&family=Gaegu:wght@400;700&family=Single+Day&family=Cute+Font&family=Nanum+Pen+Script&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="css/styles.css?v=1.0.1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2.0.5/fonts/variable/woff2/SUIT-Variable.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/complete/WantedSansVariable.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy.css">
+  <link rel="stylesheet" href="css/styles.css?v=2.0.0">
   <script src="https://cdn.jsdelivr.net/npm/fabric@5.3.0/dist/fabric.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
@@ -26,9 +30,10 @@
     <div class="container header-inner">
       <a class="brand" href="#/" aria-label="캔버스랩 홈">
         <span class="brand-logo" aria-hidden="true">
-          <svg viewBox="0 0 40 40" width="34" height="34"><defs><linearGradient id="blg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#4f46e5"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#blg)"/><path d="M27.5 14.2a9.6 9.6 0 1 0 0 11.6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="29" cy="12.4" r="3" fill="#fbbf24"/></svg>
+          <svg viewBox="0 0 40 40" width="34" height="34"><defs><linearGradient id="blg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c7cf5"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#blg)"/><path d="M27.5 14.2a9.6 9.6 0 1 0 0 11.6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="29" cy="12.4" r="3" fill="#FCD34D"/></svg>
         </span>
         <span class="brand-text"><strong id="brandName">캔버스랩</strong><small id="brandEn">CanvasLab</small></span>
+        <span class="ver-pill">v2.0</span>
       </a>
       <nav class="site-nav" aria-label="주요 메뉴">
         <a href="#templatesSection" data-scroll="templatesSection">템플릿</a>
@@ -43,19 +48,21 @@
     <!-- HERO -->
     <section class="hero">
       <div class="container hero-inner">
-        <span class="hero-badge">무료 · 회원가입 없음 · 설치 없음</span>
+        <span class="hero-badge"><span class="dot"></span>무료 · 회원가입 없음 · 설치 없음 · <b>v2.0 NEW</b></span>
         <h1>썸네일부터 상세페이지·홍보물·PPT까지,<br><span class="grad-text">브라우저에서 바로</span> 만드는 디자인 에디터</h1>
-        <p class="hero-sub">실전 템플릿을 고르고, 글자·도형·내 사진만 바꿔서 완성하세요. 작업물은 서버로 보내지 않고 내 브라우저에만 저장됩니다.</p>
+        <p class="hero-sub">실전 템플릿 31종을 고르고 글자·도형·내 사진만 바꿔서 완성하세요. 원클릭 컬러 테마와 타이포 세트, 쇼핑몰 배지, 레이어 관리까지 담았습니다. 작업물은 서버로 보내지 않고 내 브라우저에만 저장됩니다.</p>
         <div class="hero-cta">
           <button type="button" class="btn btn-primary btn-lg" id="btnHeroTemplates">템플릿 보기</button>
           <button type="button" class="btn btn-ghost btn-lg" id="btnHeroBlank">빈 캔버스로 시작</button>
         </div>
         <ul class="hero-chips">
-          <li>🔒 사진·작업물 브라우저 로컬 저장</li>
-          <li>📊 PPTX 실제 편집 가능</li>
-          <li>🔤 상업용 무료 폰트 8종</li>
-          <li>✂️ 상세페이지 분할 PNG 저장</li>
+          <li>🗂️ 실전 템플릿 31종</li>
+          <li>🔤 상업용 무료 폰트 20종</li>
+          <li>🎨 원클릭 컬러 테마 10종</li>
           <li>🧍 가상 모델 컷 4종 (초상권 0원)</li>
+          <li>📊 PPTX 실제 편집 가능</li>
+          <li>✂️ 상세페이지 분할 PNG 저장</li>
+          <li>🔒 사진·작업물 브라우저 로컬 저장</li>
         </ul>
       </div>
     </section>
@@ -70,9 +77,22 @@
           </div>
           <p class="section-desc">모든 템플릿은 직접 제작했으며 상업적으로 자유롭게 사용할 수 있습니다.</p>
         </div>
+        <div class="tpl-toolbar">
+          <label class="tpl-search" for="tplSearch">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+            <input id="tplSearch" type="search" placeholder="템플릿 검색 — 쇼츠, 상세페이지, PPT, 쿠팡, 카드뉴스…" aria-label="템플릿 검색" autocomplete="off">
+            <button type="button" class="tpl-search-clear hidden" id="tplSearchClear" aria-label="검색어 지우기">✕</button>
+          </label>
+          <span class="tpl-count" id="tplCount">31개 템플릿</span>
+        </div>
         <div class="cat-tabs" id="catTabs" role="tablist" aria-label="카테고리"></div>
         <div class="size-chips" id="sizeChips" aria-label="규격 필터"></div>
         <div class="tpl-grid" id="templateGrid"></div>
+        <div class="tpl-empty hidden" id="tplEmpty">
+          <strong>조건에 맞는 템플릿이 없어요</strong>
+          <p>검색어를 줄이거나 다른 카테고리를 골라 보세요.</p>
+          <button type="button" class="btn btn-ghost btn-sm" id="btnTplReset">필터 초기화</button>
+        </div>
       </div>
     </section>
 
@@ -84,7 +104,7 @@
             <span class="eyebrow">QUICK START</span>
             <h2>빈 캔버스로 바로 만들기</h2>
           </div>
-          <p class="section-desc">템플릿 없이 원하는 규격의 빈 캔버스에서 시작할 수도 있습니다.</p>
+          <p class="section-desc">템플릿 없이 원하는 규격의 빈 캔버스에서 시작할 수도 있습니다. 만든 뒤 헤더의 비율 버튼으로 1:1 · 4:5 · 16:9 · 9:16 · 상세 860으로 언제든 바꾸세요.</p>
         </div>
         <div class="quick-grid" id="quickGrid"></div>
       </div>
@@ -127,8 +147,13 @@
           </article>
           <article class="trust-card">
             <div class="trust-ico">🔤</div>
-            <h3>상업용 무료 폰트 8종</h3>
-            <p>프리텐다드, 노토 산스·세리프 KR, 블랙 한 산스, 도현, 주아, 고운돋움, 나눔 펜 — 모두 SIL Open Font License(OFL)로 상업적 사용이 가능합니다.</p>
+            <h3>상업용 무료 폰트 20종</h3>
+            <p>프리텐다드, SUIT, Wanted Sans, 노토 산스·세리프 KR, 페이퍼로지, 지마켓 산스, 블랙 한 산스, 베이글 팻 원, 고운 바탕, 나눔 명조, 함렛, 개구, 싱글 데이 등 — 모두 OFL·상업적 무료 이용 폰트입니다.</p>
+          </article>
+          <article class="trust-card">
+            <div class="trust-ico">🎨</div>
+            <h3>원클릭 컬러 테마 10종</h3>
+            <p>웜 크림, 미드나잇 럭스, 뷰티 피치, 테크 인디고, 세이지 내추럴, 신년 레드&amp;골드 등 클릭 한 번으로 배경·도형·강조 글자 색감을 한 번에 바꿉니다.</p>
           </article>
           <article class="trust-card">
             <div class="trust-ico">📊</div>
@@ -139,6 +164,11 @@
             <div class="trust-ico">✂️</div>
             <h3>상세페이지 분할 저장</h3>
             <p>세로로 긴 상세페이지를 800px 단위 상·중·하 구간으로 잘라 ZIP으로 한 번에 받을 수 있습니다.</p>
+          </article>
+          <article class="trust-card">
+            <div class="trust-ico">🧰</div>
+            <h3>쇼핑몰 실전 도구</h3>
+            <p>타이포 세트 4종, 쇼핑몰 배지 7종(특가·NEW·BEST·무료배송·1+1·품절임박·별점 5.0), 스마트 정렬·균등 배치, 레이어 숨김·잠금까지.</p>
           </article>
         </div>
       </div>
@@ -157,7 +187,7 @@
         <button type="button" class="link-btn" data-modal="copyright">저작권·폰트 안내</button>
         <button type="button" class="link-btn" data-modal="faq">자주 묻는 질문</button>
       </div>
-      <p class="footer-copy" id="footerCopy">© 2026 원철프로그램연구소 · CanvasLab v1.0.1</p>
+      <p class="footer-copy" id="footerCopy">© 2026 원철프로그램연구소 · CanvasLab v2.0.0</p>
     </div>
   </footer>
 </div>
@@ -166,10 +196,15 @@
 <div id="editorView" class="view hidden">
   <header class="ed-header">
     <button type="button" class="icon-btn" id="btnHome" title="홈으로" aria-label="홈으로"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></button>
+    <div class="ed-brand" aria-label="CanvasLab v2.0">
+      <span class="ed-brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" width="22" height="22"><rect width="40" height="40" rx="11" fill="#5B5BD6"/><path d="M27.5 14.2a9.6 9.6 0 1 0 0 11.6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="29" cy="12.4" r="3" fill="#FCD34D"/></svg></span>
+      <span class="ed-brand-text"><strong>CanvasLab</strong><span class="ver-pill">v2.0</span></span>
+    </div>
     <div class="ed-title-wrap">
       <input id="docTitle" class="doc-title" type="text" maxlength="60" placeholder="제목 없는 작업물" aria-label="작업물 제목">
     </div>
     <span class="size-badge" id="sizeBadge">1280×720</span>
+    <div class="ratio-chips" id="ratioChips" role="group" aria-label="캔버스 비율 빠른 전환"></div>
     <div class="ed-actions">
       <button type="button" class="icon-btn" id="btnUndo" title="실행 취소 (Ctrl+Z)" aria-label="실행 취소">↶</button>
       <button type="button" class="icon-btn" id="btnRedo" title="다시 실행 (Ctrl+Y)" aria-label="다시 실행">↷</button>
@@ -188,17 +223,21 @@
   </header>
 
   <div class="ed-body">
-    <!-- LEFT TOOL PANEL -->
+    <!-- LEFT TOOL PANEL : icon rail + pane -->
     <aside id="toolPanel" class="panel tool-panel" aria-label="도구 패널">
       <div class="panel-handle"><span id="toolSheetTitle">도구</span><button type="button" class="sheet-close" data-close-sheet aria-label="닫기">✕</button></div>
-      <div class="tool-tabs" id="toolTabs" role="tablist">
-        <button type="button" role="tab" data-tool="template" class="active"><span>🗂️</span>템플릿</button>
-        <button type="button" role="tab" data-tool="text"><span>🅣</span>텍스트</button>
-        <button type="button" role="tab" data-tool="shape"><span>◼</span>도형</button>
-        <button type="button" role="tab" data-tool="photo"><span>🖼️</span>사진</button>
-        <button type="button" role="tab" data-tool="bg"><span>🎨</span>배경</button>
+      <div class="tool-rail" id="toolTabs" role="tablist" aria-label="편집 도구">
+        <button type="button" role="tab" data-tool="template" class="active" title="템플릿"><span class="rail-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6"/></svg></span>템플릿</button>
+        <button type="button" role="tab" data-tool="text" title="텍스트"><span class="rail-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 6h14M12 6v13M8.5 19h7"/></svg></span>텍스트</button>
+        <button type="button" role="tab" data-tool="shape" title="도형·배지"><span class="rail-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="3.5" width="8" height="8" rx="1.5"/><circle cx="16.5" cy="16.5" r="4"/><path d="M5 21l2.6-5.2L10.2 21z"/></svg></span>도형·배지</button>
+        <button type="button" role="tab" data-tool="photo" title="사진·가상 모델"><span class="rail-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 17 5-4.6 4 3.6 3-2.4 4.5 3.8"/></svg></span>사진</button>
+        <button type="button" role="tab" data-tool="theme" title="테마·배경"><span class="rail-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.4" fill="currentColor"/><circle cx="12" cy="7.5" r="1.4" fill="currentColor"/><circle cx="15.5" cy="10" r="1.4" fill="currentColor"/><path d="M12 21a3 3 0 0 1 0-6c1.5 0 2.5-.8 2.5-2"/></svg></span>테마·배경</button>
+        <button type="button" role="tab" data-tool="layers" title="레이어"><span class="rail-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/><path d="m3 17.5 9 5 9-5" opacity=".55"/></svg></span>레이어</button>
       </div>
-      <div class="tool-content" id="toolContent"></div>
+      <div class="tool-pane">
+        <div class="tool-pane-head"><strong id="toolPaneTitle">템플릿</strong></div>
+        <div class="tool-content" id="toolContent"></div>
+      </div>
     </aside>
 
     <!-- CENTER STAGE -->
@@ -215,6 +254,10 @@
           <span id="zoomPct" class="zoom-pct">100%</span>
           <button type="button" class="zoom-btn" id="btnZoomIn" aria-label="확대">＋</button>
           <button type="button" class="chip-btn" id="btnFit">화면 맞춤</button>
+        </div>
+        <div class="stage-toggles" role="group" aria-label="보기 옵션">
+          <button type="button" class="chip-btn toggle on" id="btnSnapToggle" aria-pressed="true" title="가운데·가장자리에 자석처럼 붙습니다">스냅</button>
+          <button type="button" class="chip-btn toggle" id="btnGridToggle" aria-pressed="false" title="격자 가이드 보기">그리드</button>
         </div>
         <div class="stage-hint" id="stageHint">객체를 두 번 클릭하면 글자를 고칠 수 있어요</div>
       </div>
@@ -233,6 +276,7 @@
     <!-- RIGHT PROPERTY PANEL -->
     <aside id="propPanel" class="panel prop-panel" aria-label="속성 패널">
       <div class="panel-handle"><span>속성</span><button type="button" class="sheet-close" data-close-sheet aria-label="닫기">✕</button></div>
+      <div class="prop-head"><strong id="propHeadTitle">캔버스 설정</strong></div>
       <div id="propContent" class="prop-content"></div>
     </aside>
   </div>
@@ -242,7 +286,8 @@
     <button type="button" data-dock="text"><span>🅣</span>텍스트</button>
     <button type="button" data-dock="shape"><span>◼</span>도형</button>
     <button type="button" data-dock="photo"><span>🖼️</span>사진</button>
-    <button type="button" data-dock="bg"><span>🎨</span>배경</button>
+    <button type="button" data-dock="theme"><span>🎨</span>테마</button>
+    <button type="button" data-dock="layers"><span>🗂</span>레이어</button>
     <button type="button" data-dock="prop" id="dockProp"><span>⚙️</span>속성</button>
   </nav>
   <div id="sheetBackdrop" class="sheet-backdrop"></div>
@@ -257,13 +302,13 @@
 
 <noscript><div class="noscript">캔버스랩을 사용하려면 JavaScript를 켜 주세요.</div></noscript>
 
-<script src="js/config.js?v=1.0.1"></script>
-<script src="js/ui.js?v=1.0.1"></script>
-<script src="js/store.js?v=1.0.1"></script>
-<script src="js/vmodel.js?v=1.0.1"></script>
-<script src="js/templates.js?v=1.0.1"></script>
-<script src="js/exporter.js?v=1.0.1"></script>
-<script src="js/editor.js?v=1.0.1"></script>
-<script src="js/app.js?v=1.0.1"></script>
+<script src="js/config.js?v=2.0.0"></script>
+<script src="js/ui.js?v=2.0.0"></script>
+<script src="js/store.js?v=2.0.0"></script>
+<script src="js/vmodel.js?v=2.0.0"></script>
+<script src="js/templates.js?v=2.0.0"></script>
+<script src="js/exporter.js?v=2.0.0"></script>
+<script src="js/editor.js?v=2.0.0"></script>
+<script src="js/app.js?v=2.0.0"></script>
 </body>
 </html>

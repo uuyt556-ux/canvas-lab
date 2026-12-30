@@ -309,6 +309,7 @@ window.CLExport = (function () {
         }
         return enlivenObjects(sl.objects || []).then(function (objs) {
           objs.forEach(function (o) {
+            if (o.visible === false) return; /* 숨긴 레이어는 내보내기에서 제외 */
             var opacity = o.opacity == null ? 1 : o.opacity;
             var w = (o.width || 0) * (o.scaleX || 1), h = (o.height || 0) * (o.scaleY || 1);
             var cx = o.left, cy = o.top;
